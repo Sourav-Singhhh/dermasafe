@@ -1,0 +1,43 @@
+{
+  "rulepack_version": "0.1.0-UNVERIFIED-SMOKE",
+  "legal_verified": false,
+  "status": "PENDING_GATE0_PRIMARY_TEXT",
+  "terms": [
+    {
+      "term": "alpha-arbutin",
+      "aliases": ["alpha arbutin"],
+      "reason": "Legal-gray/status-pending ingredient; verify primary regulatory text.",
+      "legal_verified": false
+    },
+    {
+      "term": "beta-arbutin",
+      "aliases": ["beta arbutin"],
+      "reason": "Legal-gray/status-pending ingredient; verify primary regulatory text.",
+      "legal_verified": false
+    },
+    {
+      "term": "deoxyarbutin",
+      "aliases": ["deoxy-arbutin"],
+      "reason": "Legal-gray/status-pending ingredient; verify primary regulatory text.",
+      "legal_verified": false
+    },
+    {
+      "term": "kojic acid dipalmitate",
+      "aliases": [],
+      "reason": "Paired-note review term (distinct ester from kojic acid); verify regulatory scope.",
+      "legal_verified": false
+    },
+    {
+      "term": "proprietary blend",
+      "aliases": [],
+      "reason": "Opaque ingredient disclosure; manual review required.",
+      "legal_verified": false
+    },
+    {
+      "term": "brightening complex",
+      "aliases": [],
+      "reason": "Opaque ingredient disclosure; manual review required.",
+      "legal_verified": false
+    }
+  ]
+}

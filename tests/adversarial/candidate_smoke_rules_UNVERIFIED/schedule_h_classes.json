@@ -1,0 +1,68 @@
+{
+  "rulepack_version": "0.1.0-UNVERIFIED-SMOKE",
+  "legal_verified": false,
+  "status": "PENDING_GATE0_PRIMARY_TEXT",
+  "note": "UNVERIFIED CANDIDATE SMOKE LIST ONLY — verify every entry against primary Schedule H Gazette text in Gate 0.",
+  "rules": [
+    {
+      "rule_id": "CAND_RX_01",
+      "canonical": "betamethasone valerate",
+      "aliases": ["betamethasone", "betamethasone 17-valerate"],
+      "legal_verified": false
+    },
+    {
+      "rule_id": "CAND_RX_02",
+      "canonical": "betamethasone dipropionate",
+      "aliases": [],
+      "legal_verified": false
+    },
+    {
+      "rule_id": "CAND_RX_03",
+      "canonical": "clobetasol propionate",
+      "aliases": ["clobetasol", "clobetasol-17-propionate"],
+      "legal_verified": false
+    },
+    {
+      "rule_id": "CAND_RX_04",
+      "canonical": "mometasone furoate",
+      "aliases": ["mometasone"],
+      "legal_verified": false
+    },
+    {
+      "rule_id": "CAND_RX_05",
+      "canonical": "fluocinolone acetonide",
+      "aliases": ["fluocinolone"],
+      "legal_verified": false
+    },
+    {
+      "rule_id": "CAND_RX_06",
+      "canonical": "halobetasol propionate",
+      "aliases": ["halobetasol"],
+      "legal_verified": false
+    },
+    {
+      "rule_id": "CAND_RX_07",
+      "canonical": "desonide",
+      "aliases": [],
+      "legal_verified": false
+    },
+    {
+      "rule_id": "CAND_RX_08",
+      "canonical": "hydrocortisone acetate",
+      "aliases": ["hydrocortisone"],
+      "legal_verified": false
+    },
+    {
+      "rule_id": "CAND_RX_09",
+      "canonical": "hydroquinone",
+      "aliases": ["1,4-benzenediol"],
+      "legal_verified": false
+    },
+    {
+      "rule_id": "CAND_RX_10",
+      "canonical": "tretinoin",
+      "aliases": ["all-trans retinoic acid", "all trans retinoic acid", "retinoic acid"],
+      "legal_verified": false
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+
+Filename                         Size_KB StartsWith_PDF Download_Status Error_Or_Note
+--------                         ------- -------------- --------------- -------------
+gsr277e_2018.pdf                  314.62 Y              OK_PDF          HTTP 200
+gsr408e_2018_nhsrc.pdf           1795.74 Y              OK_PDF          HTTP 200
+gsr153e_2019_mirror.pdf           227.08 Y              OK_PDF          HTTP 200
+gsr186e_2019_hq.pdf                 0.00 N              FAILED          No such host is known. (cdsco.gov.in:443)
+cosmetics_rules_2020_gsr763e.pdf 2818.12 Y              OK_PDF          HTTP 200
+cosmetics_amend_2025_gsr513e.pdf 2069.76 Y              OK_PDF          HTTP 200
+fdc_2024_so3317_to_3326.pdf      3233.54 Y              OK_PDF          HTTP 200
+goa_fdc_list_2024.pdf             290.49 Y              OK_PDF          HTTP 200
+cdsco_mdsw_2026.pdf              1794.52 Y              OK_PDF          HTTP 200
+dpdp_rules_2025.pdf              2434.52 Y              OK_PDF          HTTP 200
+dpdp_act_2023.pdf                 177.81 Y              OK_PDF          HTTP 200
+
+
+gsr186e_2019_hq.pdf                297.66 Y              OK_PDF          RETRY www.cdsco.gov.in HTTP 200

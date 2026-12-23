@@ -1,0 +1,20 @@
+{
+  "rulepack_version": "0.1.0-UNVERIFIED-SMOKE",
+  "legal_verified": false,
+  "status": "PENDING_GATE0_PRIMARY_TEXT",
+  "small_pack_exemptions": {
+    "legal_verified": false
+  },
+  "markers": {
+    "Cosmetic": [
+      "for external cosmetic use only",
+      "cosmetic lic",
+      "daily moisturizer"
+    ],
+    "Drug": [
+      "schedule h",
+      "mfg lic drug",
+      "prescription only"
+    ]
+  }
+}

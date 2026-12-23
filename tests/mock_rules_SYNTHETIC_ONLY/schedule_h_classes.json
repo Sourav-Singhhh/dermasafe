@@ -1,0 +1,31 @@
+{
+  "rulepack_version": "0.0.0-SYNTHETIC-TEST-ONLY",
+  "legal_verified": true,
+  "status": "NOT_REAL_LAW",
+  "rules": [
+    {
+      "rule_id": "SYNTH_RX_01",
+      "canonical": "MOCKSTEROID",
+      "aliases": ["mocksteroid valerate"],
+      "legal_verified": true
+    },
+    {
+      "rule_id": "SYNTH_RX_02",
+      "canonical": "MOCK_HYDROQ",
+      "aliases": ["mock hydroq"],
+      "legal_verified": true
+    },
+    {
+      "rule_id": "SYNTH_RX_03",
+      "canonical": "MOCK_TRET",
+      "aliases": ["mockretinoic acid"],
+      "legal_verified": true
+    },
+    {
+      "rule_id": "SYNTH_PENDING_01",
+      "canonical": "MOCK_PENDING_DRUG",
+      "aliases": [],
+      "legal_verified": false
+    }
+  ]
+}

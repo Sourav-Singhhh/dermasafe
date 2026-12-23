@@ -1,0 +1,20 @@
+so_number,goa_sr_no,category,exact_gazette_ingredients,strength_specified,dosage_form_specified,primary_verified,stay_status_counsel_verified
+S.O. 3307(E),23,cosmetic_adjacent_soap,"Aloe + Vitamin E Soap",NONE,Soap,Y,N
+S.O. 3309(E),25,cosmetic_adjacent_soap,"Azelaic acid + Tea Tree Oil + Salicylic acid + Allantoin + Zinc oxide + Aloe vera + Jojoba oil + Vitamin E + Soap noodles",NONE,Soap noodles,Y,N
+S.O. 3310(E),26,topical_acne,"Azithromycin + Adapalene",NONE,NONE,Y,N
+S.O. 3311(E),27,cosmetic_adjacent_topical,"Calamine + Aloes + Allantoin",NONE,NONE,Y,N
+S.O. 3314(E),30,topical_acne,"Clindamycin Phosphate + Zinc acetate",NONE,NONE,Y,N
+S.O. 3317(E),33,skin_lightening,"Hydroxyquinone 2.0%w/w + Octyl Methoxycinnamate 5.0% w/w + Oxybenzone 30% w/w","HQ 2.0% w/w; OMC 5.0% w/w; Oxybenzone 30% w/w (literal typo)",NONE,Y,N
+S.O. 3318(E),34,antifungal_scalp,"Ketoconazole + Zinc Pyrithione + D-Panthenol + Tea Tree Oil + Aloes",NONE,NONE,Y,N
+S.O. 3319(E),35,antifungal_scalp,"Ketoconazole + Aloe vera + Vitamin A Acetate",NONE,NONE,Y,N
+S.O. 3320(E),36,antifungal_scalp,"Ketoconazole + Aloes + ZPTO",NONE,NONE,Y,N
+S.O. 3321(E),37,skin_lightening_cosmetic_adjacent,"Kojic Acid + Arbutin + Octinoxate + Vitamin E + Mulberry",NONE,NONE,Y,N
+S.O. 3324(E),40,cosmetic_adjacent_topical,"Menthol + Aloe vera Topical Spray",NONE,Topical Spray,Y,N
+S.O. 3325(E),41,topical_antifungal_anesthetic,"Menthol + Lignocaine HCl + Aloe vera gel + Clotrimazole + Diphenhydramine",NONE,NONE (mentions Aloe vera gel),Y,N
+S.O. 3326(E),42,topical_steroid_fdc,"Miconazole nitrate + Gentamicin + Fluocinolone Acetonide + Zinc Sulphate",NONE,NONE,Y,N
+S.O. 3331(E),47,skin_lightening_cosmetic_adjacent,"Pine Bark extract + Kojic acid + Sodium Ascorbyl Phosphate",NONE,NONE,Y,N
+S.O. 3332(E),48,topical_wound_antiseptic,"Povidone Iodine + Tinidazole + Zinc sulphate",NONE,NONE,Y,N
+S.O. 3334(E),50,cosmetic_adjacent_topical,"Salicyclic acid + Aloe vera + Allantoin + D-Panthenol",NONE,NONE,Y,N
+S.O. 3335(E),51,topical_wound_antiseptic,"Silver sulphadiazine + Chlorhexidine Gluconate solution + Allantoin + Aloe vera gel + Vitamin E acetate",NONE,NONE (mentions solution / gel),Y,N
+S.O. 3355(E),71,topical_steroid_fdc,"Beclomethasone Dipropionate + Neomycin Sulphate + Clotrimazole + Lignocaine HCl",NONE,NONE,Y,N
+S.O. 3379(E),95,topical_steroid_fdc,"Ofloxacin + Beclomethasone Dipropionate + Lignocaine HCl",NONE,NONE,Y,N

@@ -1,0 +1,7 @@
+{
+  "rulepack_version": "0.0.1-draft",
+  "legal_verified": false,
+  "status": "PENDING_PRIMARY_TEXT",
+  "scope_note": "Requires exact Gazette active combination, dosage form, and strength; fuzzy matches must route to REVIEW_REQUIRED.",
+  "rules": []
+}

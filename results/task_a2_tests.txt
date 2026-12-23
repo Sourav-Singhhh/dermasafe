@@ -1,0 +1,17 @@
+test_already_prescribed_softens_rx_only_and_keeps_dermocard_finding (test_engine_and_governance.TestDermaSafeEngineAndGovernance.test_already_prescribed_softens_rx_only_and_keeps_dermocard_finding) ... ok
+test_cli_smoke_test_exports_sample_dermocard (test_engine_and_governance.TestDermaSafeEngineAndGovernance.test_cli_smoke_test_exports_sample_dermocard) ... ok
+test_conflicting_markers_emit_label_inconsistency_with_neutral_wording (test_engine_and_governance.TestDermaSafeEngineAndGovernance.test_conflicting_markers_emit_label_inconsistency_with_neutral_wording) ... ok
+test_fdc_exact_vs_incomplete_and_fuzzy (test_engine_and_governance.TestDermaSafeEngineAndGovernance.test_fdc_exact_vs_incomplete_and_fuzzy) ... ok
+test_hyphenated_line_break_normalization (test_engine_and_governance.TestDermaSafeEngineAndGovernance.test_hyphenated_line_break_normalization) ... ok
+test_lexical_boundary_collisions_do_not_trigger (test_engine_and_governance.TestDermaSafeEngineAndGovernance.test_lexical_boundary_collisions_do_not_trigger) ... ok
+test_negation_pure_list_and_mixed_trap (test_engine_and_governance.TestDermaSafeEngineAndGovernance.test_negation_pure_list_and_mixed_trap) ... ok
+test_production_rulepacks_remain_empty_and_unverified (test_engine_and_governance.TestDermaSafeEngineAndGovernance.test_production_rulepacks_remain_empty_and_unverified) ... ok
+test_read_quality_gate_blocks_band_info (test_engine_and_governance.TestDermaSafeEngineAndGovernance.test_read_quality_gate_blocks_band_info) ... ok
+test_tech08_brand_swap_parity_and_no_forbidden_ui_phrases (test_engine_and_governance.TestDermaSafeEngineAndGovernance.test_tech08_brand_swap_parity_and_no_forbidden_ui_phrases) ... ok
+test_track_a_b_decoupling_undetermined_class_still_flags_rx (test_engine_and_governance.TestDermaSafeEngineAndGovernance.test_track_a_b_decoupling_undetermined_class_still_flags_rx) ... ok
+test_unverified_rule_routes_to_pending_legal_text (test_engine_and_governance.TestDermaSafeEngineAndGovernance.test_unverified_rule_routes_to_pending_legal_text) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.287s
+
+OK

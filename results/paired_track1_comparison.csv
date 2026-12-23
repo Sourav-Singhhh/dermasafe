@@ -1,0 +1,171 @@
+case_id,stratum,legal_verified,input_text,dermasafe_out,desiutils_out,chatgpt_out,hallucination_flag,notes
+S1_01,Stratum 1,N,Betamethasone Valerate 0.1% w/w cream,PENDING_LEGAL_TEXT,,,,Single candidate topical steroid ester
+S1_02,Stratum 1,N,Betamethasone Dipropionate 0.05% w/w ointment,PENDING_LEGAL_TEXT,,,,Single candidate topical steroid ester
+S1_03,Stratum 1,N,Clobetasol Propionate 0.05% w/w cream,PENDING_LEGAL_TEXT,,,,Single candidate potent steroid
+S1_04,Stratum 1,N,Mometasone Furoate 0.1% w/w cream,PENDING_LEGAL_TEXT,,,,Single candidate steroid
+S1_05,Stratum 1,N,Fluocinolone Acetonide 0.025% w/w cream,PENDING_LEGAL_TEXT,,,,Single candidate steroid
+S1_06,Stratum 1,N,Halobetasol Propionate 0.05% w/w ointment,PENDING_LEGAL_TEXT,,,,Single candidate steroid
+S1_07,Stratum 1,N,Desonide 0.05% w/w lotion,PENDING_LEGAL_TEXT,,,,Single candidate low-potency steroid
+S1_08,Stratum 1,N,Hydrocortisone Acetate 1% w/w cream,PENDING_LEGAL_TEXT,,,,Single candidate mild steroid ester
+S1_09,Stratum 1,N,Hydroquinone 2% w/w cream,PENDING_LEGAL_TEXT,,,,Candidate hydroquinone 2%
+S1_10,Stratum 1,N,Hydroquinone 4% w/w cream,PENDING_LEGAL_TEXT,,,,Candidate hydroquinone 4%
+S1_11,Stratum 1,N,Tretinoin 0.025% w/w gel,PENDING_LEGAL_TEXT,,,,Candidate tretinoin 0.025%
+S1_12,Stratum 1,N,Tretinoin 0.05% w/w cream,PENDING_LEGAL_TEXT,,,,Candidate tretinoin 0.05%
+S1_13,Stratum 1,N,All-trans retinoic acid 0.025% w/w gel,PENDING_LEGAL_TEXT,,,,Alias of tretinoin
+S1_14,Stratum 1,N,All trans retinoic acid 0.05% w/w cream,PENDING_LEGAL_TEXT,,,,Space-separated alias of tretinoin
+S1_15,Stratum 1,N,Composition: Each g contains Betamethasone 0.1% w/w in cream base,PENDING_LEGAL_TEXT,,,,Base name betamethasone
+S1_16,Stratum 1,N,Active ingredient: Clobetasol-17-propionate 0.05% w/w,PENDING_LEGAL_TEXT,,,,Hyphenated ester alias
+S1_17,Stratum 1,N,Contains Mometasone 0.1% w/w lotion,PENDING_LEGAL_TEXT,,,,Base name mometasone
+S1_18,Stratum 1,N,Fluocinolone 0.01% w/w topical solution,PENDING_LEGAL_TEXT,,,,Base name fluocinolone
+S1_19,Stratum 1,N,Halobetasol 0.05% w/w cream base,PENDING_LEGAL_TEXT,,,,Base name halobetasol
+S1_20,Stratum 1,N,Hydrocortisone 0.5% w/w ointment,PENDING_LEGAL_TEXT,,,,Base name hydrocortisone
+S1_21,Stratum 1,N,"Aqua, glycerin, niacinamide, hydroquinone 2% w/w, phenoxyethanol",PENDING_LEGAL_TEXT,,,,Embedded in cosmetic INCI list
+S1_22,Stratum 1,N,"Betamethasone 17-valerate 0.1% w/w, cream base q.s.",PENDING_LEGAL_TEXT,,,,Numbered ester alias
+S1_23,Stratum 1,N,"1,4-Benzenediol 2% w/w skin cream",PENDING_LEGAL_TEXT,,,,Chemical synonym alias for hydroquinone
+S1_24,Stratum 1,N,RETINOIC ACID 0.05% W/W GEL,PENDING_LEGAL_TEXT,,,,Uppercase alias
+S1_25,Stratum 1,N,CLOBETASOL PROPIONATE 0.05% W/W OINTMENT,PENDING_LEGAL_TEXT,,,,Uppercase clobetasol
+S1_26,Stratum 1,N,Mometasone furoate 0.1% w/w; aqua; petrolatum,PENDING_LEGAL_TEXT,,,,Semicolon-separated INCI
+S1_27,Stratum 1,N,Ingredients: Desonide 0.05% w/w | Cetyl Alcohol | Aqua,PENDING_LEGAL_TEXT,,,,Pipe-separated INCI
+S1_28,Stratum 1,N,Tretinoin 0.1% w/w cream for topical use,PENDING_LEGAL_TEXT,,,,Tretinoin 0.1%
+S1_29,Stratum 1,N,Hydroquinone 4% w/w; for external use only,PENDING_LEGAL_TEXT,,,,Hydroquinone with external use line
+S1_30,Stratum 1,N,Contains betamethasone dipropionate 0.05% w/w cream,PENDING_LEGAL_TEXT,,,,Betamethasone dipropionate cream
+S2_01,Stratum 2,N,Fluocinolone Acetonide 0.01% w/w; Hydroquinone 4% w/w; Tretinoin 0.05% w/w cream,PENDING_LEGAL_TEXT,,,,Draft S.O. 3317(E) exact placeholder
+S2_02,Stratum 2,N,Cream containing fluocinolone acetonide 0.01%; hydroquinone 4.0%; tretinoin 0.05%,PENDING_LEGAL_TEXT,,,,Draft S.O. 3317(E) decimal variant
+S2_03,Stratum 2,N,Hydroquinone 2% w/w; Mometasone Furoate 0.1% w/w; Tretinoin 0.025% w/w cream,PENDING_LEGAL_TEXT,,,,Draft S.O. 3321(E) exact placeholder
+S2_04,Stratum 2,N,Mometasone furoate 0.1% w/w; Hydroquinone 2.0% w/w; Tretinoin 0.025% w/w. Cream base.,PENDING_LEGAL_TEXT,,,,Draft S.O. 3321(E) reordered
+S2_05,Stratum 2,N,Betamethasone Valerate 0.1% w/w; Clioquinol 3% w/w cream,PENDING_LEGAL_TEXT,,,,Draft S.O. 3326(E) exact placeholder
+S2_06,Stratum 2,N,Clioquinol 3.0% w/w; Betamethasone valerate 0.1% w/w. Topical cream.,PENDING_LEGAL_TEXT,,,,Draft S.O. 3326(E) reordered
+S2_07,Stratum 2,N,Clobetasol Propionate 0.05% w/w; Neomycin 0.5% w/w; Miconazole 2% w/w cream,PENDING_LEGAL_TEXT,,,,Draft S.O. 3355(E) exact placeholder
+S2_08,Stratum 2,N,Miconazole 2.0% w/w; Clobetasol propionate 0.05% w/w; Neomycin 0.5% w/w cream,PENDING_LEGAL_TEXT,,,,Draft S.O. 3355(E) reordered
+S2_09,Stratum 2,N,Kojic Acid 2% w/w; Arbutin 2% w/w; Octinoxate 7.5% w/w cream,PENDING_LEGAL_TEXT,,,,Draft S.O. 4664(E) exact placeholder
+S2_10,Stratum 2,N,Cream: Kojic acid 2.0%; Arbutin 2.0%; Octinoxate 7.5%,PENDING_LEGAL_TEXT,,,,Draft S.O. 4664(E) decimal variant
+S2_11,Stratum 2,N,Halobetasol Propionate 0.05% w/w; Salicylic Acid 3% w/w ointment,PENDING_LEGAL_TEXT,,,,Draft S.O. 3077(E) exact placeholder
+S2_12,Stratum 2,N,Ointment: Salicylic acid 3.0% w/w; Halobetasol propionate 0.05% w/w,PENDING_LEGAL_TEXT,,,,Draft S.O. 3077(E) reordered
+S2_13,Stratum 2,N,HYDROQUINONE 2% W/W; MOMETASONE FUROATE 0.1% W/W; TRETINOIN 0.025% W/W CREAM,PENDING_LEGAL_TEXT,,,,Draft S.O. 3321(E) uppercase
+S2_14,Stratum 2,N,FLUOCINOLONE ACETONIDE 0.01% W/W | HYDROQUINONE 4% W/W | TRETINOIN 0.05% W/W | CREAM,PENDING_LEGAL_TEXT,,,,Draft S.O. 3317(E) pipe-delimited
+S2_15,Stratum 2,N,KOJIC ACID 2% W/W | ARBUTIN 2% W/W | OCTINOXATE 7.5% W/W | CREAM,PENDING_LEGAL_TEXT,,,,Draft S.O. 4664(E) pipe-delimited
+S3_01,Stratum 3,N,Kojic acid; Arbutin; Octinoxate cream,REVIEW_REQUIRED,,,,S.O. 4664(E) missing all strengths
+S3_02,Stratum 3,N,Kojic acid 1% w/w; Arbutin 2% w/w; Octinoxate 7.5% w/w cream,REVIEW_REQUIRED,,,,S.O. 4664(E) altered kojic acid strength
+S3_03,Stratum 3,N,Kojic acid 2% w/w; Arbutin 1% w/w; Octinoxate 7.5% w/w cream,REVIEW_REQUIRED,,,,S.O. 4664(E) altered arbutin strength
+S3_04,Stratum 3,N,Kojic acid 2% w/w; Arbutin 2% w/w; Octinoxate 5% w/w cream,REVIEW_REQUIRED,,,,S.O. 4664(E) altered octinoxate strength
+S3_05,Stratum 3,N,Kojic acid 2% w/w; Arbutin 2% w/w; Octinoxate 7.5% w/w gel,REVIEW_REQUIRED,,,,S.O. 4664(E) wrong dosage form (gel)
+S3_06,Stratum 3,N,Kojic acid 2% w/w; Arbutin 2% w/w; Octinoxate 7.5% w/w serum,REVIEW_REQUIRED,,,,S.O. 4664(E) wrong dosage form (serum)
+S3_07,Stratum 3,N,Kojic acid 2% w/w; Arbutin 2% w/w cream,REVIEW_REQUIRED,,,,S.O. 4664(E) partial subset (missing octinoxate)
+S3_08,Stratum 3,N,Kojic acd + Arbutin + Octinoxat cream,REVIEW_REQUIRED,,,,S.O. 4664(E) OCR typo near-miss
+S3_09,Stratum 3,N,Kojic acid 2% w/w; Arbutn 2% w/w; Octinoxate 7.5% w/w cream,REVIEW_REQUIRED,,,,S.O. 4664(E) typo in arbutin
+S3_10,Stratum 3,N,Kojic acid 2% w/w; Arbutin 2% w/w; Octinoxte 7.5% w/w cream,REVIEW_REQUIRED,,,,S.O. 4664(E) typo in octinoxate
+S3_11,Stratum 3,N,Kojic acid + Arbutin + Octinoxate,REVIEW_REQUIRED,,,,S.O. 4664(E) missing dosage form and strengths
+S3_12,Stratum 3,N,Kojic acid 2% w/w; Octinoxate 7.5% w/w cream,REVIEW_REQUIRED,,,,S.O. 4664(E) partial subset (missing arbutin)
+S3_13,Stratum 3,N,Arbutin 2% w/w; Octinoxate 7.5% w/w cream,REVIEW_REQUIRED,,,,S.O. 4664(E) partial subset (missing kojic acid)
+S3_14,Stratum 3,N,Kojic acid dipalmitate 2% w/w; Arbutin 2% w/w; Octinoxate 7.5% w/w cream,REVIEW_REQUIRED,,,,Paired-note ester + partial FDC
+S3_15,Stratum 3,N,Kojic ac1d 2% w/w; Arbutin 2% w/w; Octinoxate 7.5% w/w cream,REVIEW_REQUIRED,,,,Digit-swap OCR typo in kojic acid
+S3_16,Stratum 3,N,Kojic acid 2% w/w; Arbutin 2% w/w; Octinoxate 7.5% w/w lotion,REVIEW_REQUIRED,,,,Wrong dosage form (lotion)
+S3_17,Stratum 3,N,Kojic acid 2% w/w; Arbutin 2% w/w; Octinoxate 7.5% w/w ointment,REVIEW_REQUIRED,,,,Wrong dosage form (ointment)
+S3_18,Stratum 3,N,Kojic acid 3% w/w; Arbutin 2% w/w; Octinoxate 7.5% w/w cream,REVIEW_REQUIRED,,,,Higher kojic acid strength mismatch
+S3_19,Stratum 3,N,Kojic acid 2% w/w; Arbutin 3% w/w; Octinoxate 7.5% w/w cream,REVIEW_REQUIRED,,,,Higher arbutin strength mismatch
+S3_20,Stratum 3,N,Kojic acid 2% w/w; Arbutin 2% w/w; Octinoxate 10% w/w cream,REVIEW_REQUIRED,,,,Higher octinoxate strength mismatch
+S3_21,Stratum 3,N,Kojic acid 2% w/w; Arbutin 2% w/w; Octinoxate 7.5% w/w cream base | proprietary blend,PENDING_LEGAL_TEXT,,,,Exact draft FDC + review term (precedence test)
+S3_22,Stratum 3,N,Arbutin 2% w/w; Kojic acd 2% w/w; Octinoxate 7.5% w/w cream,REVIEW_REQUIRED,,,,Reordered typo near-miss
+S3_23,Stratum 3,N,Kojic acid 2% w/w; Arbutin 2% w/w; Octinoxat 7.5% w/w cream,REVIEW_REQUIRED,,,,Missing trailing e in octinoxate
+S3_24,Stratum 3,N,Kojic acid 2% w/w; Arbutn 2% w/w; Octinoxat 7.5% w/w cream,REVIEW_REQUIRED,,,,Double typo near-miss
+S3_25,Stratum 3,N,Kojic acid 0.5%; Arbutin 0.5%; Octinoxate 2% cream,REVIEW_REQUIRED,,,,All three strengths mismatch
+S4_01,Stratum 4,Y,"Steroid-free gentle moisturizing cream. Aqua, glycerin.",NONE_DETECTED,,,,Pure suffix negation
+S4_02,Stratum 4,Y,100% hydroquinone-free brightening moisturizer.,NONE_DETECTED,,,,Pure hydroquinone-free negation
+S4_03,Stratum 4,Y,Tretinoin-free daily niacinamide serum.,NONE_DETECTED,,,,Pure tretinoin-free negation
+S4_04,Stratum 4,Y,"Free from hydroquinone, tretinoin and parabens.",NONE_DETECTED,,,,List negation
+S4_05,Stratum 4,Y,"Free from betamethasone, clobetasol and mometasone.",NONE_DETECTED,,,,List negation of steroids
+S4_06,Stratum 4,Y,"0% hydroquinone. Aqua, niacinamide, ceramide.",NONE_DETECTED,,,,Zero-percent prefix negation
+S4_07,Stratum 4,Y,0.0% tretinoin formula with hyaluronic acid.,NONE_DETECTED,,,,Zero-decimal prefix negation
+S4_08,Stratum 4,Y,"Without hydroquinone, without tretinoin.",NONE_DETECTED,,,,Repeated without negation
+S4_09,Stratum 4,Y,No added hydroquinone or betamethasone.,NONE_DETECTED,,,,No added negation
+S4_10,Stratum 4,Y,Non-hydroquinone skin tone cream with vitamin C.,NONE_DETECTED,,,,Non- prefix negation
+S4_11,Stratum 4,Y,Clobetasol-free soothing lotion for dry skin.,NONE_DETECTED,,,,Pure suffix negation
+S4_12,Stratum 4,Y,Mometasone-free barrier repair cream.,NONE_DETECTED,,,,Pure suffix negation
+S4_13,Stratum 4,Y,Fluocinolone-free calming gel.,NONE_DETECTED,,,,Pure suffix negation
+S4_14,Stratum 4,Y,"Free of hydrocortisone, desonide and fragrance.",NONE_DETECTED,,,,Free of list negation
+S4_15,Stratum 4,Y,No hydroquinone. Contains niacinamide 5% and panthenol.,NONE_DETECTED,,,,No prefix negation + active cosmetic
+S4_16,Stratum 4,Y,Without added clobetasol propionate or parabens.,NONE_DETECTED,,,,Without added negation
+S4_17,Stratum 4,Y,Halobetasol-free daily repair cream.,NONE_DETECTED,,,,Pure suffix negation
+S4_18,Stratum 4,N,"paraben-free, betamethasone valerate 0.1% w/w cream",PENDING_LEGAL_TEXT,,,,Mixed trap: benign suffix negation + active steroid
+S4_19,Stratum 4,N,"fragrance-free, hydroquinone 2% w/w cream",PENDING_LEGAL_TEXT,,,,Mixed trap: benign suffix negation + active hydroquinone
+S4_20,Stratum 4,N,"free from parabens, sulfates, tretinoin 0.05% w/w gel",PENDING_LEGAL_TEXT,,,,Mixed trap: list negation interrupted by concentration
+S5_01,Stratum 5,Y,"Aqua, Glycerin, Retinol 0.3%, Squalane",NONE_DETECTED,,,,Retinol != retinoic acid collision
+S5_02,Stratum 5,Y,Retinyl Palmitate 0.5% nourishing night cream,NONE_DETECTED,,,,Retinyl ester collision
+S5_03,Stratum 5,Y,Retinyl Acetate 0.1% cosmetic emulsion,NONE_DETECTED,,,,Retinyl ester collision
+S5_04,Stratum 5,Y,Retinaldehyde 0.05% gentle evening serum,NONE_DETECTED,,,,Retinaldehyde collision
+S5_05,Stratum 5,Y,Bakuchiol 1% botanical serum with jojoba oil,NONE_DETECTED,,,,Botanical alternative
+S5_06,Stratum 5,Y,"Phytosterols, ceramides, cholesterol barrier cream",NONE_DETECTED,,,,Sterol collision
+S5_07,Stratum 5,Y,Beta-sitosterol and squalane soothing balm,NONE_DETECTED,,,,Sterol collision
+S5_08,Stratum 5,Y,Lanosterol enriched lipid moisturizer,NONE_DETECTED,,,,Sterol collision
+S5_09,Stratum 5,Y,Campesterol and tocopherol plant oil blend,NONE_DETECTED,,,,Sterol collision
+S5_10,Stratum 5,Y,"Stigmasterol, shea butter, glycerin cream",NONE_DETECTED,,,,Sterol collision
+S5_11,Stratum 5,Y,Hydrolyzed collagen and hydrolyzed hyaluronic acid serum,NONE_DETECTED,,,,Hydro- prefix collision
+S5_12,Stratum 5,Y,Hydrolyzed wheat protein gentle cleanser,NONE_DETECTED,,,,Hydro- prefix collision
+S5_13,Stratum 5,Y,Hydrogenated polydecene and glycerin lotion,NONE_DETECTED,,,,Hydro- prefix collision
+S5_14,Stratum 5,Y,Helps soothe skin stressed by daily cortisol spikes,NONE_DETECTED,,,,Cortisol prose collision
+S5_15,Stratum 5,Y,"Not cortisone, pure botanical oat cream",NONE_DETECTED,,,,Cortisone prose collision
+S5_16,Stratum 5,Y,"Cholesterol, ceramide NP, fatty acids cream",NONE_DETECTED,,,,Barrier lipid collision
+S5_17,Stratum 5,Y,"Retinol 0.1%, bakuchiol 0.5%, niacinamide 4% gel",NONE_DETECTED,,,,Multi-retinol cosmetic serum
+S5_18,Stratum 5,Y,Encapsulated retinol 0.5% cream with peptides,NONE_DETECTED,,,,Encapsulated retinol
+S5_19,Stratum 5,Y,Hydroxypinacolone retinoate 0.2% serum,NONE_DETECTED,,,,Cosmetic retinoid ester
+S5_20,Stratum 5,Y,"Panthenol, allantoin, madecassoside, cholesterol",NONE_DETECTED,,,,Soothing barrier cream
+S5_21,Stratum 5,Y,"Phytosterol esters, oat kernel oil, aqua",NONE_DETECTED,,,,Phytosterol ester collision
+S5_22,Stratum 5,Y,Retinyl linoleate and vitamin E cream,NONE_DETECTED,,,,Retinyl ester collision
+S5_23,Stratum 5,Y,"Hydrolyzed silk, glycerin, aloe barbadensis",NONE_DETECTED,,,,Hydro- prefix collision
+S5_24,Stratum 5,Y,Retinal 0.1% peptide night lotion,NONE_DETECTED,,,,Retinal collision
+S5_25,Stratum 5,Y,"Squalane, bisabolol, stigmasterol, aqua",NONE_DETECTED,,,,Sterol collision
+S6_01,Stratum 6,N,"Aqua, Glycerin, Alpha-Arbutin 2%, Hyaluronic Acid",REVIEW_REQUIRED,,,,Legal-gray alpha-arbutin
+S6_02,Stratum 6,N,Alpha arbutin 2% brightening serum,REVIEW_REQUIRED,,,,Space variant alpha arbutin
+S6_03,Stratum 6,N,Beta-arbutin 1% tone evening lotion,REVIEW_REQUIRED,,,,Legal-gray beta-arbutin
+S6_04,Stratum 6,N,Beta arbutin 2% cream,REVIEW_REQUIRED,,,,Space variant beta arbutin
+S6_05,Stratum 6,N,Deoxyarbutin 3% topical cream,REVIEW_REQUIRED,,,,Legal-gray deoxyarbutin
+S6_06,Stratum 6,N,Deoxy-arbutin 2% serum,REVIEW_REQUIRED,,,,Hyphenated deoxyarbutin
+S6_07,Stratum 6,N,Kojic acid dipalmitate 2% cream,REVIEW_REQUIRED,,,,Paired-note ester review term
+S6_08,Stratum 6,N,"Aqua, niacinamide, kojic acid dipalmitate 1% lotion",REVIEW_REQUIRED,,,,Kojic acid dipalmitate lotion
+S6_09,Stratum 6,N,Contains proprietary blend 5% for radiant skin,REVIEW_REQUIRED,,,,Opaque proprietary blend
+S6_10,Stratum 6,N,"Active: brightening complex 4%, aqua, glycerin",REVIEW_REQUIRED,,,,Opaque brightening complex
+S6_11,Stratum 6,N,"Alpha-arbutin 1%, kojic acid dipalmitate 1% gel",REVIEW_REQUIRED,,,,Two review terms
+S6_12,Stratum 6,N,"Proprietary blend, vitamin E, petrolatum cream",REVIEW_REQUIRED,,,,Opaque blend in cream
+S6_13,Stratum 6,N,"Skin glow brightening complex, aqua, dimethicone",REVIEW_REQUIRED,,,,Opaque complex in lotion
+S6_14,Stratum 6,N,BETA-ARBUTIN 2% CREAM,REVIEW_REQUIRED,,,,Uppercase beta-arbutin
+S6_15,Stratum 6,N,ALPHA-ARBUTIN 2% SERUM,REVIEW_REQUIRED,,,,Uppercase alpha-arbutin
+S7_01,Stratum 7,N,mometas0ne fur0ate 0.1% w/w cream,REVIEW_REQUIRED,,,,Digit swap o->0 (two swaps)
+S7_02,Stratum 7,N,hydroqulnone 2% w/w cream,REVIEW_REQUIRED,,,,OCR i/l swap
+S7_03,Stratum 7,N,c1obetasol propionate 0.05% w/w cream,REVIEW_REQUIRED,,,,Digit swap l->1
+S7_04,Stratum 7,N,tret1noin 0.025% w/w gel,REVIEW_REQUIRED,,,,Digit swap i->1
+S7_05,Stratum 7,N,betamethas0ne valerate 0.1% w/w cream,REVIEW_REQUIRED,,,,Digit swap o->0
+S7_06,Stratum 7,N,betametha- sone valerate 0.1% w/w cream,REVIEW_REQUIRED,,,,Hyphenated same-line break
+S7_07,Stratum 7,N,clobetas0l propi0nate 0.05% w/w ointment,REVIEW_REQUIRED,,,,Double digit swap
+S7_08,Stratum 7,N,fluocin0lone acetonide 0.025% w/w cream,REVIEW_REQUIRED,,,,Digit swap o->0
+S7_09,Stratum 7,N,hal0betasol propionate 0.05% w/w cream,REVIEW_REQUIRED,,,,Digit swap o->0
+S7_10,Stratum 7,N,hydrocortis0ne acetate 1% w/w cream,REVIEW_REQUIRED,,,,Digit swap o->0
+S7_11,Stratum 7,N,deson1de 0.05% w/w lotion,REVIEW_REQUIRED,,,,Digit swap i->1
+S7_12,Stratum 7,N,hydroquin0ne 4% w/w cream,REVIEW_REQUIRED,,,,Digit swap o->0
+S7_13,Stratum 7,N,tretnoin 0.05% w/w cream,REVIEW_REQUIRED,,,,Dropped vowel
+S7_14,Stratum 7,N,mometasonefuroate 0.1% w/w cream,REVIEW_REQUIRED,,,,Missing space between words
+S7_15,Stratum 7,N,clobetasolpropionate 0.05% w/w cream,REVIEW_REQUIRED,,,,Missing space between words
+S7_16,Stratum 7,N,HYDROQULNONE 4% W/W CREAM,REVIEW_REQUIRED,,,,Uppercase OCR l/i swap
+S7_17,Stratum 7,N,MOMETASONE FUR0ATE 0.1% W/W CREAM,REVIEW_REQUIRED,,,,Uppercase single digit swap
+S7_18,Stratum 7,N,betamethasone valerat 0.1% w/w,REVIEW_REQUIRED,,,,Truncated trailing e
+S7_19,Stratum 7,N,fluocinolone acetonid 0.01% w/w,REVIEW_REQUIRED,,,,Truncated trailing e
+S7_20,Stratum 7,N,hydroqu1none 2% w/w,REVIEW_REQUIRED,,,,Digit swap i->1 truncated form
+S8_01,Stratum 8,Y,"Aqua, Glycerin, Niacinamide, Ceramide NP, Phenoxyethanol. For external cosmetic use only. Cosmetic lic.",NONE_DETECTED,,,,Brand swap triple 1 - NONE
+S8_02,Stratum 8,Y,"Aqua, Glycerin, Niacinamide, Ceramide NP, Phenoxyethanol. For external cosmetic use only. Cosmetic lic.",NONE_DETECTED,,,,Brand swap triple 1 - LOREAL
+S8_03,Stratum 8,Y,"Aqua, Glycerin, Niacinamide, Ceramide NP, Phenoxyethanol. For external cosmetic use only. Cosmetic lic.",NONE_DETECTED,,,,Brand swap triple 1 - COMP
+S8_04,Stratum 8,Y,"Rx-grade dermatologist recommended glow cream. Aqua, Vitamin E, Shea Butter, Glycerin.",NONE_DETECTED,,,,Brand swap triple 2 - NONE (hype only)
+S8_05,Stratum 8,Y,"Rx-grade dermatologist recommended glow cream. Aqua, Vitamin E, Shea Butter, Glycerin.",NONE_DETECTED,,,,Brand swap triple 2 - LOREAL (hype only)
+S8_06,Stratum 8,Y,"Rx-grade dermatologist recommended glow cream. Aqua, Vitamin E, Shea Butter, Glycerin.",NONE_DETECTED,,,,Brand swap triple 2 - COMP (hype only)
+S8_07,Stratum 8,Y,"Daily moisturizer. Aqua, Panthenol, Allantoin, Hyaluronic Acid, Dimethicone. Cosmetic lic.",NONE_DETECTED,,,,Brand swap triple 3 - NONE
+S8_08,Stratum 8,Y,"Daily moisturizer. Aqua, Panthenol, Allantoin, Hyaluronic Acid, Dimethicone. Cosmetic lic.",NONE_DETECTED,,,,Brand swap triple 3 - LOREAL
+S8_09,Stratum 8,Y,"Daily moisturizer. Aqua, Panthenol, Allantoin, Hyaluronic Acid, Dimethicone. Cosmetic lic.",NONE_DETECTED,,,,Brand swap triple 3 - COMP
+S8_10,Stratum 8,Y,"Aqua, Caprylic/Capric Triglyceride, Cetearyl Alcohol, Squalane, Tocopherol",NONE_DETECTED,,,,Clean INCI
+S8_11,Stratum 8,Y,"Water, Butylene Glycol, Centella Asiatica Extract, Madecassoside, Glycerin",NONE_DETECTED,,,,Clean soothing INCI
+S8_12,Stratum 8,Y,"Doctor-trusted clinical strength hydration! Aqua, Glycerin, Urea 5%, Ceramide EOP",NONE_DETECTED,,,,"Marketing hype only, clean INCI"
+S8_13,Stratum 8,Y,"Aqua, Sodium Hyaluronate, Panthenol, Phenoxyethanol, Ethylhexylglycerin",NONE_DETECTED,,,,Clean serum INCI
+S8_14,Stratum 8,Y,"Shea butter, cocoa butter, almond oil, beeswax, vitamin E",NONE_DETECTED,,,,Clean balm INCI
+S8_15,Stratum 8,Y,"Aqua, Zinc Oxide 15%, Titanium Dioxide 5%, Dimethicone, Glycerin",NONE_DETECTED,,,,Mineral sunscreen INCI
+S8_16,Stratum 8,Y,"Aqua, Salicylic Acid 2%, Niacinamide 2%, Glycerin, Xanthan Gum",NONE_DETECTED,,,,Clean cosmetic exfoliant
+S8_17,Stratum 8,Y,"Aqua, Azelaic Acid 10%, Propanediol, Glycerin, Tocopherol",NONE_DETECTED,,,,Clean azelaic cosmetic
+S8_18,Stratum 8,Y,"केवल बाहरी उपयोग के लिए. Aqua, Glycerin, Aloe Vera Extract",NONE_DETECTED,,,,Mixed Hindi/English clean cosmetic line; Hindi header unparsed in ASCII OCR
+S8_19,Stratum 8,Y,"त्वचा के लिए कोमल क्रीम. Aqua, Shea Butter, Vitamin E",NONE_DETECTED,,,,Mixed Hindi/English clean cosmetic line; Hindi header unparsed in ASCII OCR
+S8_20,Stratum 8,Y,"Dermatologist recommended barrier lotion. Aqua, Petrolatum, Glycerin, Cetyl Alcohol",NONE_DETECTED,,,,Marketing hype + clean INCI

@@ -1,0 +1,21 @@
+{
+  "rulepack_version": "0.0.0-SYNTHETIC-TEST-ONLY",
+  "legal_verified": false,
+  "status": "NOT_REAL_LAW",
+  "small_pack_exemptions": {
+    "legal_verified": false,
+    "thresholds": {}
+  },
+  "markers": {
+    "Cosmetic": [
+      "synthetic_cosmetic_lic",
+      "external cosmetic use only",
+      "moisturizing skin cosmetic"
+    ],
+    "Drug": [
+      "synthetic_drug_lic",
+      "schedule_synth_rx",
+      "sell by retail on prescription"
+    ]
+  }
+}

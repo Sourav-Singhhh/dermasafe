@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DermaSafe Pass DermoCard</title>
+<style>
+  body { font-family: system-ui, -apple-system, Segoe UI, Arial, sans-serif; color: #1f2933; margin: 24px auto; max-width: 820px; line-height: 1.45; }
+  h1 { font-size: 20px; margin: 0 0 6px 0; }
+  h2 { font-size: 15px; margin: 18px 0 8px 0; border-bottom: 1px solid #d9e2ec; padding-bottom: 4px; }
+  .meta { font-size: 12px; color: #52606d; margin-bottom: 14px; }
+  .banner { padding: 12px 14px; border-radius: 6px; border: 2px solid #334e68; margin-bottom: 14px; }
+  .band-stop { background: #fde8e8; border-color: #9b1c1c; color: #771d1d; }
+  .band-warning { background: #fef3c7; border-color: #92400e; color: #78350f; }
+  .band-info { background: #e6f0f8; border-color: #334e68; color: #243b53; }
+  .banner strong { font-size: 15px; }
+  .banner ul { margin: 6px 0 0 18px; padding: 0; }
+  .disclaimer { font-size: 12px; background: #f0f4f8; border-left: 3px solid #627d98; padding: 8px 12px; margin-bottom: 14px; }
+  pre { white-space: pre-wrap; background: #f8fafc; border: 1px solid #d9e2ec; padding: 10px; font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { border: 1px solid #d9e2ec; padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: #f0f4f8; }
+  .grid { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13px; }
+  .kv { background: #f8fafc; border: 1px solid #d9e2ec; padding: 8px 10px; flex: 1 1 200px; }
+  .muted { color: #627d98; font-size: 13px; }
+  @media print { body { margin: 10px; } }
+</style>
+</head>
+<body>
+  <h1>DermaSafe Pass v2 — DermoCard Summary</h1>
+  <div class="meta">
+    Timestamp (UTC): 2026-12-23T09:31:11.391842+00:00 |
+    Rulepack Version: 0.0.0-SYNTHETIC-TEST-ONLY |
+    Legal Verified Rules: 5 |
+    Read Quality: FULL_READ
+  </div>
+
+  <div class="banner band-stop">
+    <strong>[STOP / RED]</strong>
+    <ul><li>Prescription-only ingredient criteria matched.</li></ul>
+  </div>
+
+  <div class="disclaimer">Non-diagnostic, product-level summary only; verify raw OCR text against physical pack.</div>
+
+  <section>
+    <h2>Raw OCR / Input Text (Verbatim)</h2>
+    <pre>synthetic_cosmetic_lic. external cosmetic use only. MOCKSTEROID 0.1% cream.</pre>
+  </section>
+
+  <section>
+    <h2>Track A — Ingredient &amp; Combination Findings</h2>
+    <p class="muted">Headline ingredient status: <strong>RX_SCHEDULE_H</strong>
+    (already_prescribed=False)</p>
+    <table><thead><tr><th>Rule ID</th><th>Canonical</th><th>Status</th><th>Match</th><th>Verified</th><th>Note</th></tr></thead><tbody><tr><td>SYNTH_RX_01</td><td>MOCKSTEROID</td><td>RX_SCHEDULE_H</td><td>EXACT</td><td>True</td><td>Prescription-only ingredient criteria matched.</td></tr></tbody></table>
+  </section>
+
+  <section>
+    <h2>Track B — Packaging Class &amp; Provenance Gate</h2>
+    <div class="grid">
+      <div class="kv"><strong>Inferred Class:</strong><br>Cosmetic (ESTABLISHED_INFERRED)</div>
+      <div class="kv"><strong>Legally Established Class:</strong><br>UNESTABLISHED</div>
+      <div class="kv"><strong>Provenance Status:</strong><br>PENDING_EXEMPTION_CHECK</div>
+    </div>
+  </section>
+
+  
+
+  <footer class="meta" style="margin-top: 20px;">
+    Local-only output generated offline. Contains no brand recommendations, ads, or external links.
+  </footer>
+</body>
+</html>

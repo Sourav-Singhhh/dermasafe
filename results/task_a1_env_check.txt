@@ -1,0 +1,22 @@
+=== Python Environment ===
+Python version: 3.13.2 (tags/v3.13.2:4f8bb39, Feb  4 2025, 15:23:48) [MSC v.1942 64 bit (AMD64)]
+Executable:     C:\Users\rajpu\Desktop\derma safe\.venv\Scripts\python.exe
+
+=== Library Imports ===
+pytesseract: OK (0.3.13)
+PIL/Pillow:  OK (12.1.0)
+
+=== Tesseract Executable ===
+Tesseract path: C:\Program Files\Tesseract-OCR\tesseract.exe
+Tesseract version: 5.4.0.20240606
+Installed languages (2): eng, osd
+
+=== In-Memory Local OCR Test ===
+Expected text:  'DERMASAFE LOCAL OCR TEST 123'
+Extracted text: 'DERMASAFE LOCAL OCR TEST 123'
+
+=== Installed Packages (importlib.metadata) ===
+  packaging==26.4
+  pillow==12.1.0
+  pip==24.3.1
+  pytesseract==0.3.13

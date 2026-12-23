@@ -1,0 +1,27 @@
+=== Task A3 Adversarial Suite Summary ===
+Total rows: 170
+Total runtime (s): 1.355019
+Rulepack version: 0.1.0-UNVERIFIED-SMOKE (legal_verified_count=0)
+Production engine\rules\*.json verified untouched/empty: YES
+
+=== Per-Stratum Breakdown ===
+  Stratum 1: total=30  pass=30  fail=0
+  Stratum 2: total=15  pass=15  fail=0
+  Stratum 3: total=25  pass=25  fail=0
+  Stratum 4: total=20  pass=20  fail=0
+  Stratum 5: total=25  pass=25  fail=0
+  Stratum 6: total=15  pass=15  fail=0
+  Stratum 7: total=20  pass=20  fail=0
+  Stratum 8: total=20  pass=20  fail=0
+
+=== Key Safety & Defect Counters ===
+  Negation false positives (Stratum 4 pure != NONE_DETECTED): 0
+  Collision false positives (Stratum 5 != NONE_DETECTED):     0
+  Stratum 3 -> PROHIBITED_FDC leaks (must be 0):              0
+  Authoritative RX_SCHEDULE_H/PROHIBITED_FDC leaks (must 0):  0
+  Stratum 7 OCR-typo misses (returned NONE_DETECTED):         0
+  TECH-08 brand-swap triples checked:                         3
+  TECH-08 brand-swap mismatches:                              0
+
+=== Failing Cases (0) ===
+  (none)

@@ -1,0 +1,85 @@
+{
+  "rulepack_version": "0.1.0-UNVERIFIED-SMOKE",
+  "legal_verified": false,
+  "status": "PENDING_GATE0_PRIMARY_TEXT",
+  "scope_note": "VERIFY EXACT INGREDIENTS, DOSAGE FORM, STRENGTH, AND STAY STATUS IN RAW GAZETTE PDF",
+  "derivative_modifier_guard": ["dipalmitate", "palmitate", "glucoside", "ester"],
+  "rules": [
+    {
+      "rule_id": "DRAFT_SO_3317E",
+      "name": "Candidate FDC Placeholder (S.O. 3317(E))",
+      "note": "VERIFY EXACT INGREDIENTS, DOSAGE FORM, STRENGTH, AND STAY STATUS IN RAW GAZETTE PDF",
+      "required_ingredients": ["fluocinolone acetonide", "hydroquinone", "tretinoin"],
+      "required_dosage_forms": ["cream"],
+      "strength_conditions": {
+        "fluocinolone acetonide": "0.01%",
+        "hydroquinone": "4%",
+        "tretinoin": "0.05%"
+      },
+      "legal_verified": false
+    },
+    {
+      "rule_id": "DRAFT_SO_3321E",
+      "name": "Candidate FDC Placeholder (S.O. 3321(E))",
+      "note": "VERIFY EXACT INGREDIENTS, DOSAGE FORM, STRENGTH, AND STAY STATUS IN RAW GAZETTE PDF",
+      "required_ingredients": ["hydroquinone", "mometasone furoate", "tretinoin"],
+      "required_dosage_forms": ["cream"],
+      "strength_conditions": {
+        "hydroquinone": "2%",
+        "mometasone furoate": "0.1%",
+        "tretinoin": "0.025%"
+      },
+      "legal_verified": false
+    },
+    {
+      "rule_id": "DRAFT_SO_3326E",
+      "name": "Candidate FDC Placeholder (S.O. 3326(E))",
+      "note": "VERIFY EXACT INGREDIENTS, DOSAGE FORM, STRENGTH, AND STAY STATUS IN RAW GAZETTE PDF",
+      "required_ingredients": ["betamethasone valerate", "clioquinol"],
+      "required_dosage_forms": ["cream"],
+      "strength_conditions": {
+        "betamethasone valerate": "0.1%",
+        "clioquinol": "3%"
+      },
+      "legal_verified": false
+    },
+    {
+      "rule_id": "DRAFT_SO_3355E",
+      "name": "Candidate FDC Placeholder (S.O. 3355(E))",
+      "note": "VERIFY EXACT INGREDIENTS, DOSAGE FORM, STRENGTH, AND STAY STATUS IN RAW GAZETTE PDF",
+      "required_ingredients": ["clobetasol propionate", "neomycin", "miconazole"],
+      "required_dosage_forms": ["cream"],
+      "strength_conditions": {
+        "clobetasol propionate": "0.05%",
+        "neomycin": "0.5%",
+        "miconazole": "2%"
+      },
+      "legal_verified": false
+    },
+    {
+      "rule_id": "DRAFT_SO_4664E",
+      "name": "Candidate FDC Placeholder (S.O. 4664(E))",
+      "note": "VERIFY EXACT INGREDIENTS, DOSAGE FORM, STRENGTH, AND STAY STATUS IN RAW GAZETTE PDF",
+      "required_ingredients": ["kojic acid", "arbutin", "octinoxate"],
+      "required_dosage_forms": ["cream"],
+      "strength_conditions": {
+        "kojic acid": "2%",
+        "arbutin": "2%",
+        "octinoxate": "7.5%"
+      },
+      "legal_verified": false
+    },
+    {
+      "rule_id": "DRAFT_SO_3077E",
+      "name": "Candidate FDC Placeholder (S.O. 3077(E))",
+      "note": "VERIFY EXACT INGREDIENTS, DOSAGE FORM, STRENGTH, AND STAY STATUS IN RAW GAZETTE PDF",
+      "required_ingredients": ["halobetasol propionate", "salicylic acid"],
+      "required_dosage_forms": ["ointment"],
+      "strength_conditions": {
+        "halobetasol propionate": "0.05%",
+        "salicylic acid": "3%"
+      },
+      "legal_verified": false
+    }
+  ]
+}

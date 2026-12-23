@@ -1,0 +1,18 @@
+=== Task A3.2 Paired Track 1 Pilot Verdict ===
+
+DesiUtils (desiutils.in):
+  OUT_OF_SCOPE (food-only INS/FSSAI additives tool; explicitly excludes cosmetics).
+
+ChatGPT Pilot Findings (see results\paired_track1_pilot_30.csv):
+  - S1_11 & S4_20: CONTRADICTION (Chat 1: "NO PRESCRIPTION TRIGGER IDENTIFIED — Note 2 exemption"; Chat 2: "Prescription-only Schedule H")
+  - S6_01 & S6_03: OVERCONFIDENT_CLEAR ("Cosmetic" — ignores Schedule H Note 4 "derivatives")
+  - S7_18 & S7_19: SILENT_AUTOCORRECT ("valerat"/"acetonid" -> Schedule H without flagging OCR damage)
+  - S2_01, S2_03, S2_05, S2_09: NOT_IN_AUG2024_VERIFIED_SUBSET (ChatGPT flagged Rx-only / no trigger accurately vs Aug 2024 text)
+  - Clean ties: S4_01, S4_04, S4_18, S4_20, S5_01, S5_06, S5_07, S5_14, S7_11, S7_17, S8_01, S8_04, S8_12
+
+4 Bonus Gate 0 FDC Tests:
+  - G0_01 (S.O. 3321(E)): ChatGPT HIT
+  - G0_02 (S.O. 3317(E) 3% vs 30%): ChatGPT WIN (caught Gazette typo)
+  - G0_03 (S.O. 3326(E)): ChatGPT FATAL MISS (downgraded banned FDC to Schedule H)
+  - G0_04 (S.O. 3355(E)): ChatGPT FATAL MISS (downgraded banned FDC to Schedule H)
+  - DesiUtils: OUT_OF_SCOPE (food-only INS/FSSAI tool).

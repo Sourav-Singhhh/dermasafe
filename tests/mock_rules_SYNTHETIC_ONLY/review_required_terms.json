@@ -1,0 +1,11 @@
+{
+  "rulepack_version": "0.0.0-SYNTHETIC-TEST-ONLY",
+  "legal_verified": true,
+  "status": "NOT_REAL_LAW",
+  "terms": [
+    {
+      "term": "MOCK_GRAY_TERM",
+      "reason": "Synthetic gray-zone term requiring manual review."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "rulepack_version": "0.0.0-SYNTHETIC-TEST-ONLY",
+  "legal_verified": true,
+  "status": "NOT_REAL_LAW",
+  "scope_note": "SYNTHETIC TEST FIXTURE ONLY — NOT REAL LAW.",
+  "rules": [
+    {
+      "rule_id": "SYNTH_FDC_01",
+      "name": "MOCK_FDC_A + MOCK_FDC_B cream",
+      "required_ingredients": ["MOCK_FDC_A", "MOCK_FDC_B"],
+      "required_dosage_forms": ["cream"],
+      "strength_conditions": {
+        "MOCK_FDC_A": "2.0%",
+        "MOCK_FDC_B": "0.1%"
+      },
+      "legal_verified": true
+    }
+  ]
+}
