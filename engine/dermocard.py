@@ -68,6 +68,16 @@ def render_dermocard_html(result: dict) -> str:
     else:
         inconsistency_html = ""
 
+    rulepack_version = str(result.get("rulepack_version", ""))
+    if "synthetic" in rulepack_version.lower():
+        synthetic_banner_html = (
+            '<div class="synthetic-watermark">'
+            "SYNTHETIC TEST OUTPUT — NOT VERIFIED (fixture rules only)"
+            "</div>"
+        )
+    else:
+        synthetic_banner_html = ""
+
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -92,11 +102,13 @@ def render_dermocard_html(result: dict) -> str:
   .grid {{ display: flex; flex-wrap: wrap; gap: 12px; font-size: 13px; }}
   .kv {{ background: #f8fafc; border: 1px solid #d9e2ec; padding: 8px 10px; flex: 1 1 200px; }}
   .muted {{ color: #627d98; font-size: 13px; }}
+  .synthetic-watermark {{ background: #f3e8ff; border: 2px dashed #6b21a8; color: #581c87; font-weight: 700; font-size: 13px; padding: 8px 12px; margin-bottom: 12px; text-align: center; letter-spacing: 0.03em; }}
   @media print {{ body {{ margin: 10px; }} }}
 </style>
 </head>
 <body>
   <h1>DermaSafe Pass v2 — DermoCard Summary</h1>
+  {synthetic_banner_html}
   <div class="meta">
     Timestamp (UTC): {html.escape(str(result.get("timestamp_utc", "")))} |
     Rulepack Version: {html.escape(str(result.get("rulepack_version", "")))} |
