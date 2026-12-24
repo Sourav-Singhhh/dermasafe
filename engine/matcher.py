@@ -73,6 +73,12 @@ PENDING_LEGAL_MESSAGE = (
     "Matched against draft rulepack with legal_verified=false; verify against primary statutory text."
 )
 
+VALID_VERIFICATION_LEVELS: tuple[str, ...] = (
+    "DRAFT",
+    "PRIMARY_TEXT_VERIFIED",
+    "COUNSEL_REVIEWED",
+)
+
 DEFAULT_RULES_DIR = Path(__file__).resolve().parent / "rules"
 
 
@@ -81,8 +87,36 @@ def _load_json(path: Path) -> dict:
         return json.load(fh)
 
 
-def load_rules(rules_dir: str | Path = DEFAULT_RULES_DIR) -> dict:
-    """Load all 4 external rule JSON files and compute governance metadata."""
+def resolve_verification_level(entry: object, file_verified: bool = False) -> str:
+    """Resolve explicit verification_level for a rule/term entry.
+
+    Supports DRAFT, PRIMARY_TEXT_VERIFIED, and COUNSEL_REVIEWED.
+    Falls back to PRIMARY_TEXT_VERIFIED when legal_verified=True and DRAFT otherwise.
+    """
+    if isinstance(entry, dict):
+        raw_level = entry.get("verification_level")
+        if raw_level is not None:
+            level = str(raw_level).strip().upper()
+            if level not in VALID_VERIFICATION_LEVELS:
+                raise ValueError(
+                    f"Invalid verification_level {raw_level!r}; expected one of {VALID_VERIFICATION_LEVELS}"
+                )
+            return level
+        if "legal_verified" in entry:
+            return "PRIMARY_TEXT_VERIFIED" if bool(entry["legal_verified"]) else "DRAFT"
+    return "PRIMARY_TEXT_VERIFIED" if file_verified else "DRAFT"
+
+
+def load_rules(
+    rules_dir: str | Path = DEFAULT_RULES_DIR,
+    *,
+    production_mode: bool = False,
+) -> dict:
+    """Load all 4 external rule JSON files and compute governance metadata.
+
+    When `production_mode=True`, any rule/term entry resolving to `DRAFT` is rejected
+    with ValueError so unverified entries can never run in production mode.
+    """
     rdir = Path(rules_dir)
     schedule_h = _load_json(rdir / "schedule_h_classes.json")
     banned_fdc = _load_json(rdir / "banned_fdc_exact.json")
@@ -96,23 +130,37 @@ def load_rules(rules_dir: str | Path = DEFAULT_RULES_DIR) -> dict:
     rulepack_version = versions[0] if len(set(versions)) == 1 else "|".join(versions)
 
     legal_verified_count = 0
-    for doc, key in (
-        (schedule_h, "rules"),
-        (banned_fdc, "rules"),
-        (review_terms, "terms"),
+    draft_entries_found: list[str] = []
+    for doc_name, doc, key in (
+        ("schedule_h_classes.json", schedule_h, "rules"),
+        ("banned_fdc_exact.json", banned_fdc, "rules"),
+        ("review_required_terms.json", review_terms, "terms"),
     ):
         file_verified = bool(doc.get("legal_verified", False))
         for item in doc.get(key, []):
-            if isinstance(item, dict) and "legal_verified" in item:
-                if bool(item["legal_verified"]):
-                    legal_verified_count += 1
-            elif file_verified:
+            level = resolve_verification_level(item, file_verified=file_verified)
+            if level == "DRAFT":
+                label = (
+                    item.get("rule_id") or item.get("term") or item.get("canonical") or "unnamed"
+                    if isinstance(item, dict)
+                    else str(item)
+                )
+                draft_entries_found.append(f"{doc_name}:{label}")
+            else:
                 legal_verified_count += 1
+
+    if production_mode and draft_entries_found:
+        raise ValueError(
+            "Production mode rejects DRAFT rulepack entries: "
+            + ", ".join(draft_entries_found[:10])
+        )
 
     return {
         "rules_dir": str(rdir),
         "rulepack_version": rulepack_version,
         "legal_verified_count": legal_verified_count,
+        "draft_entry_count": len(draft_entries_found),
+        "production_mode": production_mode,
         "schedule_h": schedule_h,
         "banned_fdc": banned_fdc,
         "review_terms": review_terms,

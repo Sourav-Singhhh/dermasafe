@@ -271,6 +271,57 @@ class TestDermaSafeEngineAndGovernance(unittest.TestCase):
         self.assertEqual(mismatch["ingredient_status"], "REVIEW_REQUIRED")
         self.assertIn("strength mismatch (found 0.5% w/w, expected 0.1%)", mismatch["all_findings"][0]["message"])
 
+    def test_t1_verification_level_blocks_draft_in_production_mode(self) -> None:
+        from engine.matcher import resolve_verification_level
+
+        self.assertEqual(resolve_verification_level({"verification_level": "DRAFT"}), "DRAFT")
+        self.assertEqual(
+            resolve_verification_level({"verification_level": "PRIMARY_TEXT_VERIFIED"}),
+            "PRIMARY_TEXT_VERIFIED",
+        )
+        self.assertEqual(
+            resolve_verification_level({"verification_level": "COUNSEL_REVIEWED"}),
+            "COUNSEL_REVIEWED",
+        )
+        # Empty production rulepacks contain zero DRAFT entries -> allowed.
+        empty_prod = load_rules(PROD_RULES_DIR, production_mode=True)
+        self.assertEqual(empty_prod["draft_entry_count"], 0)
+        # Unverified smoke rulepack has DRAFT entries -> blocked in production_mode.
+        with self.assertRaises(ValueError):
+            load_rules(
+                ROOT / "tests" / "adversarial" / "candidate_smoke_rules_UNVERIFIED",
+                production_mode=True,
+            )
+
+    def test_t2_forbidden_words_absent_from_ui_messages(self) -> None:
+        banned_claim_words = ("safe", "cleared", "approved", "verified")
+        samples = [
+            "MOCKSTEROID 0.1% cream",
+            "MOCK_FDC_A 2.0% w/w; MOCK_FDC_B 0.1% w/w cream",
+            "MOCK_PENDING_DRUG 0.5% cream",
+            "synthetic_cosmetic_lic. external cosmetic use only. aqua, glycerin.",
+        ]
+        for text in samples:
+            res = evaluate_text(text, self.mock_rules)
+            joined = " ".join(res["ui_messages"]).lower().replace("dermasafe", "")
+            # Remove literal machine key token 'legal_verified=false' if present.
+            joined = joined.replace("legal_verified=false", "")
+            for word in banned_claim_words:
+                self.assertIsNone(
+                    re.search(r"(?<![a-z])" + re.escape(word) + r"(?![a-z])", joined),
+                    f"Forbidden word {word!r} found in ui_messages for {text!r}: {res['ui_messages']!r}",
+                )
+
+    def test_t5_synthetic_dermocard_watermark_toggle(self) -> None:
+        synth_res = evaluate_text("MOCKSTEROID 0.1% cream", self.mock_rules)
+        synth_html = render_dermocard_html(synth_res)
+        self.assertIn("SYNTHETIC TEST OUTPUT — NOT VERIFIED (fixture rules only)", synth_html)
+
+        non_synth = dict(synth_res)
+        non_synth["rulepack_version"] = "0.0.1-draft"
+        non_synth_html = render_dermocard_html(non_synth)
+        self.assertNotIn("SYNTHETIC TEST OUTPUT — NOT VERIFIED", non_synth_html)
+
 
 if __name__ == "__main__":
     unittest.main()
