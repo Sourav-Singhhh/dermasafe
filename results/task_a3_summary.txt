@@ -1,6 +1,6 @@
 === Task A3 Adversarial Suite Summary ===
 Total rows: 170
-Total runtime (s): 1.355019
+Total runtime (s): 3.499351
 Rulepack version: 0.1.0-UNVERIFIED-SMOKE (legal_verified_count=0)
 Production engine\rules\*.json verified untouched/empty: YES
 
