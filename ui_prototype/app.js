@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  let state = { data: null, activeScenarioIdx: 0, activeScreen: 1 };
+  var state = { data: null, activeScenarioIdx: 0, activeScreen: 1 };
 
   function escapeHtml(str) {
     return String(str)
@@ -34,27 +34,28 @@
   }
 
   function highlightRaw(rawText, highlights) {
-    let out = escapeHtml(rawText);
+    var out = escapeHtml(rawText);
     (highlights || []).forEach(function (h) {
-      const safeTok = escapeHtml(h.token);
+      var tok = escapeHtml(h.token);
       out = out.replace(
-        safeTok,
-        '<span class="' + escapeHtml(h.role) + '" title="' + escapeHtml(h.note) + '">' + safeTok + "</span>"
+        tok,
+        '<span class="' + escapeHtml(h.role) + '" title="' + escapeHtml(h.note) + '">' + tok + "</span>"
       );
     });
     return out;
   }
 
   function renderScenario() {
-    const d = state.data;
-    const sc = d.scenarios[state.activeScenarioIdx];
+    var d = state.data;
+    var sc = d.scenarios[state.activeScenarioIdx];
 
-    // Scenario buttons
-    const bar = document.getElementById("scenarioBar");
+    // Scenario selector pills
+    var bar = document.getElementById("scenarioBar");
     bar.innerHTML = "";
     d.scenarios.forEach(function (item, idx) {
-      const b = document.createElement("button");
-      b.className = "nav-btn" + (idx === state.activeScenarioIdx ? " active" : "");
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "scenario-btn" + (idx === state.activeScenarioIdx ? " active" : "");
       b.textContent = item.title;
       b.addEventListener("click", function () {
         state.activeScenarioIdx = idx;
@@ -65,44 +66,61 @@
 
     // Screen 3: What I Read
     document.getElementById("readRegions").innerHTML =
-      "<div><strong>Read Quality:</strong> " + escapeHtml(sc.read_quality) + "</div>" +
-      '<div style="margin-top:8px;">' + highlightRaw(sc.raw_text, sc.highlights) + "</div>";
+      '<div class="read-meta">READ QUALITY: ' + escapeHtml(sc.read_quality) + " · SCENARIO: " + escapeHtml(sc.id) + "</div>" +
+      "<div>" + highlightRaw(sc.raw_text, sc.highlights) + "</div>";
 
-    // Screen 4: Result
-    const banner = document.getElementById("resultBanner");
+    // Screen 4: Result Banner + Coverage + Chips
+    var banner = document.getElementById("resultBanner");
     banner.className = "result-banner " + bandClass(sc.band);
-    banner.innerHTML = "<strong>" + escapeHtml(sc.band_label) + "</strong><p style=\"margin:6px 0 0;\">" + escapeHtml(sc.headline) + "</p>";
+    banner.innerHTML =
+      "<strong>" + escapeHtml(sc.band_label) + "</strong>" +
+      "<p>" + escapeHtml(sc.headline) + "</p>";
 
     document.getElementById("coveragePct").textContent = sc.coverage_pct + "%";
     document.getElementById("coverageFill").style.width = sc.coverage_pct + "%";
 
+    document.getElementById("reasonChips").innerHTML = (sc.reason_codes || []).map(function (code) {
+      return '<span class="chip">' + escapeHtml(code) + "</span>";
+    }).join("");
+
     document.getElementById("resultDetails").innerHTML =
-      '<div class="kv"><strong>Reason Codes</strong><br>' + escapeHtml(sc.reason_codes.join(", ")) + "</div>" +
-      '<div class="kv"><strong>Legally Established Class</strong><br>' + escapeHtml(sc.legally_established_class) + "</div>" +
-      '<div class="kv"><strong>Provenance Status</strong><br>' + escapeHtml(sc.provenance_status) + "</div>" +
-      '<div class="kv"><strong>Abstained</strong><br>' + escapeHtml(sc.abstained_y_n) + "</div>";
+      '<div class="kv"><div class="kv-label">Legally Established Class</div>' + escapeHtml(sc.legally_established_class) + "</div>" +
+      '<div class="kv"><div class="kv-label">Provenance Status</div>' + escapeHtml(sc.provenance_status) + "</div>" +
+      '<div class="kv"><div class="kv-label">Read Quality</div>' + escapeHtml(sc.read_quality) + "</div>" +
+      '<div class="kv"><div class="kv-label">Abstained</div>' + escapeHtml(sc.abstained_y_n) + "</div>";
 
     document.getElementById("limitationLine").textContent = d.permanent_limitation;
 
-    // Screen 6: DermoCard Preview
+    // Screen 6: Print-ready DermoCard
     document.getElementById("dermocardPreview").innerHTML =
-      '<div class="result-banner ' + bandClass(sc.band) + '"><strong>' + escapeHtml(sc.band_label) + "</strong><br>" + escapeHtml(sc.headline) + "</div>" +
-      "<p><strong>Rulepack:</strong> " + escapeHtml(d.rulepack_version) + " | <strong>Verification Level:</strong> " + escapeHtml(d.verification_level) + " | <strong>Engine:</strong> " + escapeHtml(d.engine_version) + "</p>" +
-      "<p><strong>Verbatim Text:</strong><br>" + highlightRaw(sc.raw_text, sc.highlights) + "</p>" +
-      "<p><strong>Legally Established Class:</strong> " + escapeHtml(sc.legally_established_class) + " | <strong>Provenance:</strong> " + escapeHtml(sc.provenance_status) + "</p>" +
-      '<p class="limitation-line">' + escapeHtml(d.d3_intended_use) + " " + escapeHtml(d.permanent_limitation) + "</p>";
+      '<div class="dc-header">' +
+        '<div><div class="dc-title">DermaSafe Pass v2 — DermoCard</div><div class="dc-meta">DRAFT · SAMPLE OUTPUT · NOT LIVE CAPTURE</div></div>' +
+        '<div class="dc-meta">Rulepack: ' + escapeHtml(d.rulepack_version) + "<br>Level: " + escapeHtml(d.verification_level) + "</div>" +
+      "</div>" +
+      '<div class="result-banner ' + bandClass(sc.band) + '"><strong>' + escapeHtml(sc.band_label) + "</strong><p>" + escapeHtml(sc.headline) + "</p></div>" +
+      '<div class="read-card" style="margin-bottom:14px;"><div class="read-meta">VERBATIM PRINTED TEXT · ENGINE ' + escapeHtml(d.engine_version) + "</div>" +
+        highlightRaw(sc.raw_text, sc.highlights) +
+      "</div>" +
+      '<div class="detail-grid">' +
+        '<div class="kv"><div class="kv-label">Reason Codes</div>' + escapeHtml((sc.reason_codes || []).join(", ")) + "</div>" +
+        '<div class="kv"><div class="kv-label">Legally Established Class</div>' + escapeHtml(sc.legally_established_class) + "</div>" +
+        '<div class="kv"><div class="kv-label">Provenance Status</div>' + escapeHtml(sc.provenance_status) + "</div>" +
+      "</div>" +
+      '<p class="limitation-bar">' + escapeHtml(d.d3_intended_use) + " " + escapeHtml(d.permanent_limitation) + "</p>";
   }
 
   function renderStatic() {
-    const d = state.data;
+    var d = state.data;
     document.getElementById("d3Statement").textContent = d.d3_intended_use;
+    document.getElementById("aboutD3").textContent = d.d3_intended_use;
 
-    // Nav buttons
-    const nav = document.getElementById("screenNav");
+    // Screen nav
+    var nav = document.getElementById("screenNav");
     nav.innerHTML = "";
     document.querySelectorAll(".screen").forEach(function (el, idx) {
-      const n = idx + 1;
-      const b = document.createElement("button");
+      var n = idx + 1;
+      var b = document.createElement("button");
+      b.type = "button";
       b.className = "nav-btn" + (n === 1 ? " active" : "");
       b.dataset.screen = String(n);
       b.textContent = el.dataset.label;
@@ -111,23 +129,31 @@
     });
 
     // Screen 5: Shelf View
-    const shelf = document.getElementById("shelfList");
-    shelf.innerHTML = d.scenarios.map(function (sc) {
+    document.getElementById("shelfList").innerHTML = d.scenarios.map(function (sc, idx) {
       return (
         '<div class="shelf-card">' +
-        '<span class="' + badgeClass(sc.band) + '">' + escapeHtml(sc.band_label) + "</span>" +
-        '<div style="margin:6px 0 4px;"><strong>' + escapeHtml(sc.title) + "</strong></div>" +
-        '<div class="muted">Rulepack: ' + escapeHtml(d.rulepack_version) + " (" + escapeHtml(d.verification_level) + ")</div>" +
+          '<span class="' + badgeClass(sc.band) + '">' + escapeHtml(sc.band_label) + "</span>" +
+          '<div class="shelf-card-title">' + escapeHtml(sc.title) + "</div>" +
+          '<div class="muted" style="margin:0 0 10px;">Rulepack ' + escapeHtml(d.rulepack_version) + " · " + escapeHtml(d.verification_level) + "</div>" +
+          '<button type="button" class="btn" data-open-scenario="' + idx + '">Inspect</button>' +
         "</div>"
       );
     }).join("");
 
+    document.querySelectorAll("[data-open-scenario]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.activeScenarioIdx = Number(btn.dataset.openScenario);
+        renderScenario();
+        showScreen(4);
+      });
+    });
+
     // Screen 7: About
     document.getElementById("aboutGrid").innerHTML =
-      '<div class="kv"><strong>Engine Version</strong><br>' + escapeHtml(d.engine_version) + "</div>" +
-      '<div class="kv"><strong>Rulepack Version</strong><br>' + escapeHtml(d.rulepack_version) + "</div>" +
-      '<div class="kv"><strong>Verification Badge</strong><br>' + escapeHtml(d.verification_level) + " (NOT COUNSEL REVIEWED)</div>" +
-      '<div class="kv"><strong>Artifact Status</strong><br>' + escapeHtml(d.artifact_status) + "</div>";
+      '<div class="kv"><div class="kv-label">Engine Version</div>' + escapeHtml(d.engine_version) + "</div>" +
+      '<div class="kv"><div class="kv-label">Rulepack Version</div>' + escapeHtml(d.rulepack_version) + "</div>" +
+      '<div class="kv"><div class="kv-label">Verification Badge</div>' + escapeHtml(d.verification_level) + " (NOT COUNSEL REVIEWED)</div>" +
+      '<div class="kv"><div class="kv-label">Artifact Status</div>' + escapeHtml(d.artifact_status) + "</div>";
 
     document.getElementById("changelogList").innerHTML = d.changelog.map(function (item) {
       return "<li>" + escapeHtml(item) + "</li>";
@@ -136,6 +162,7 @@
     renderScenario();
   }
 
+  // Controls
   document.getElementById("ageGateCheckbox").addEventListener("change", function (ev) {
     document.getElementById("startBtn").disabled = !ev.target.checked;
   });
@@ -144,6 +171,20 @@
     btn.addEventListener("click", function () { showScreen(Number(btn.dataset.goto)); });
   });
   document.getElementById("printBtn").addEventListener("click", function () { window.print(); });
+
+  var stage = document.getElementById("viewportStage");
+  var deskBtn = document.getElementById("viewDesktopBtn");
+  var mobBtn = document.getElementById("viewMobileBtn");
+  deskBtn.addEventListener("click", function () {
+    stage.classList.remove("mobile-mode");
+    deskBtn.classList.add("active");
+    mobBtn.classList.remove("active");
+  });
+  mobBtn.addEventListener("click", function () {
+    stage.classList.add("mobile-mode");
+    mobBtn.classList.add("active");
+    deskBtn.classList.remove("active");
+  });
 
   fetch("sample_output.json")
     .then(function (r) { return r.json(); })
