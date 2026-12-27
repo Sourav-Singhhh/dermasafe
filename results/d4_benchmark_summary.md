@@ -33,3 +33,10 @@ From `scripts/d4_benchmark_harness.py --desiutils-csv "results\desiutils_steroid
 2. **Negation gap on DesiUtils (`S4_04`):** Because DesiUtils strips punctuation and checks token presence with zero negation logic, `"Free from hydroquinone, tretinoin and parabens."` triggered false matches on both Hydroquinone and Tretinoin.
 3. **OCR digit-swap & damaged-ester gap (`S7_11`, `S7_17`–`S7_19`):** DesiUtils missed `deson1de` completely and silently matched only the base name on `FUR0ATE`, `valerat`, and `acetonid` without warning of damaged ester tokens.
 4. **Non-steroid FDC & arbutin review scope (`S2_09`, `S3_*`, `S6_*`):** DesiUtils covers 22 fixed steroid/HQ/retinoid names only, so it returned `NONE_DETECTED` on Kojic Acid/Arbutin/Octinoxate combinations and arbutin variants. *(Note: actual Indian statutory status for these cases remains `PENDING` / `NEEDS COUNSEL`.)*
+
+---
+
+## D4 Part 2 — Multi-Run LLM Consistency Pilot
+- **D4 Part 2 Status:** **`SKIPPED_NO_API_KEY`** *(runner ready at `scripts/run_llm_consistency_pilot.py`, empty headers-only CSV at `results/d4_llm_consistency_results.csv`, zero fabricated data)*.
+- **Configured 10-case stratified subset (3 runs/case):** `S1_01`, `S1_11`, `S2_05`, `S2_09`, `S3_14`, `S4_04`, `S5_01`, `S6_01`, `S7_11`, `S7_18`.
+
