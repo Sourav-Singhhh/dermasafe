@@ -10,38 +10,39 @@
   <header class="site-header no-print">
     <div class="compliance-bar" role="banner">
       <span class="compliance-dot" aria-hidden="true"></span>
-      <span>DRAFT · SAMPLE OUTPUT · NOT LIVE CAPTURE — Interface prototype rendering static/sample engine output; not verified legal or medical advice.</span>
+      <span>DRAFT · SAMPLE OUTPUT · NOT LIVE CAPTURE — Static prototype rendering draft/sample engine output; not verified legal or medical advice.</span>
     </div>
 
     <div class="topbar">
       <div class="brand-group">
         <span class="brand-mark" aria-hidden="true">DP</span>
-        <div>
-          <div class="brand-name">DermaSafe Pass <span class="brand-ver">v2</span></div>
-          <div class="brand-sub">Offline Label-Reader Prototype</div>
-        </div>
+        <span class="brand-name">DermaSafe Pass <span class="brand-ver">v2</span></span>
       </div>
 
-      <div class="topbar-controls">
-        <div class="view-toggle" role="group" aria-label="Viewport mode">
-          <button type="button" class="toggle-btn active" id="viewDesktopBtn">Desktop</button>
-          <button type="button" class="toggle-btn" id="viewMobileBtn">Mobile</button>
-        </div>
-        <span class="status-pill">DRAFT · UNVERIFIED</span>
-      </div>
-    </div>
-
-    <div class="nav-wrap">
       <nav class="screen-nav" id="screenNav" aria-label="Prototype screens"></nav>
+
+      <div class="view-toggle" role="group" aria-label="Viewport mode">
+        <button type="button" class="toggle-btn active" id="viewDesktopBtn">Desktop</button>
+        <button type="button" class="toggle-btn" id="viewMobileBtn">Mobile</button>
+      </div>
     </div>
   </header>
 
   <main class="viewport-stage" id="viewportStage">
+    <aside class="rail-nav no-print" aria-label="Flow progress">
+      <div class="rail-title">Label Flow</div>
+      <ol class="rail-steps" id="railSteps"></ol>
+      <div class="rail-footer">
+        <span class="footer-badge">DRAFT · UNVERIFIED</span>
+        <p>Local-only prototype.<br>Zero uploads or LLMs.</p>
+      </div>
+    </aside>
+
     <div class="frame-shell">
       <div class="mobile-notch" aria-hidden="true"><span></span></div>
 
       <!-- Screen 1: Start -->
-      <section class="screen active" id="screen-1" data-label="1. Start">
+      <section class="screen active" id="screen-1" data-label="1. Start" data-short="Start" data-desc="D3 scope &amp; 18+ gate">
         <div class="screen-eyebrow">NON-DIAGNOSTIC LABEL READER</div>
         <h1 class="display-title">Check printed label text — offline, before you apply.</h1>
         <p class="lead-copy" id="d3Statement"></p>
@@ -63,19 +64,31 @@
       </section>
 
       <!-- Screen 2: Capture Guide -->
-      <section class="screen" id="screen-2" data-label="2. Capture">
+      <section class="screen" id="screen-2" data-label="2. Capture" data-short="Capture" data-desc="Frame label panel">
         <div class="screen-eyebrow">LABEL ACQUISITION</div>
         <h1>Capture Guide</h1>
-        <p class="muted">Frame the printed composition block cleanly. The engine abstains automatically when glare, blur, or curvature lowers read confidence.</p>
+        <p class="muted">Frame the printed composition block inside the reticle. The engine abstains automatically when glare, blur, or curvature lowers read confidence.</p>
 
-        <div class="viewfinder">
-          <div class="vf-corner tl"></div>
-          <div class="vf-corner tr"></div>
-          <div class="vf-corner bl"></div>
-          <div class="vf-corner br"></div>
-          <div class="vf-inner">
-            <div class="vf-title">INGREDIENTS / COMPOSITION</div>
-            <div class="vf-sub">Align lines parallel to frame edges · Avoid glossy glare</div>
+        <div class="camera-vf" role="img" aria-label="Simulated dark-slate camera viewfinder for label framing">
+          <div class="vf-reticle tl"></div>
+          <div class="vf-reticle tr"></div>
+          <div class="vf-reticle bl"></div>
+          <div class="vf-reticle br"></div>
+          <div class="vf-horizon"></div>
+
+          <div class="vf-mock-tube">
+            <div class="mock-head"></div>
+            <div class="mock-line w-85"></div>
+            <div class="mock-line w-70"></div>
+            <div class="mock-line w-90"></div>
+            <div class="mock-line w-60"></div>
+            <div class="mock-line w-80"></div>
+          </div>
+
+          <div class="vf-status-row">
+            <span class="vf-pill">LIGHT: DIFFUSED</span>
+            <span class="vf-pill">FOCUS: READY</span>
+            <span class="vf-pill">MODE: ON-DEVICE</span>
           </div>
         </div>
 
@@ -104,7 +117,7 @@
       </section>
 
       <!-- Screen 3: What I Read -->
-      <section class="screen" id="screen-3" data-label="3. What I Read">
+      <section class="screen" id="screen-3" data-label="3. Read" data-short="What I Read" data-desc="Verify extracted tokens">
         <div class="screen-eyebrow">TRANSPARENCY STEP</div>
         <h1>What I Read (Verbatim)</h1>
         <p class="muted">Verify extracted text tokens against your physical pack before reading the band summary. Select a sample scenario:</p>
@@ -119,7 +132,7 @@
       </section>
 
       <!-- Screen 4: Result -->
-      <section class="screen" id="screen-4" data-label="4. Result">
+      <section class="screen" id="screen-4" data-label="4. Result" data-short="Result" data-desc="3-band readout">
         <div class="screen-eyebrow">THREE-BAND OUTCOME</div>
         <h1>Label Readout</h1>
 
@@ -128,7 +141,7 @@
         <div class="coverage-card">
           <div class="coverage-head">
             <span>Printed-Text Coverage Meter</span>
-            <strong id="coveragePct">—</strong>
+            <strong class="tabular" id="coveragePct">—</strong>
           </div>
           <div class="coverage-track">
             <div class="coverage-fill" id="coverageFill"></div>
@@ -147,7 +160,7 @@
       </section>
 
       <!-- Screen 5: Shelf View -->
-      <section class="screen" id="screen-5" data-label="5. Shelf">
+      <section class="screen" id="screen-5" data-label="5. Shelf" data-short="Shelf" data-desc="Local saved cards">
         <div class="screen-eyebrow">LOCAL ARCHIVE</div>
         <h1>Saved Shelf</h1>
         <p class="muted">Prototype cards held in local browser state only. Zero cloud sync, zero ads, zero brand links.</p>
@@ -161,7 +174,7 @@
       </section>
 
       <!-- Screen 6: DermoCard Preview -->
-      <section class="screen" id="screen-6" data-label="6. DermoCard">
+      <section class="screen" id="screen-6" data-label="6. Card" data-short="DermoCard" data-desc="Print / PDF sheet">
         <div class="screen-eyebrow no-print">CLINICIAN HANDOFF SUMMARY</div>
         <h1 class="no-print">DermoCard Preview</h1>
 
@@ -174,7 +187,7 @@
       </section>
 
       <!-- Screen 7: About & Rulepack -->
-      <section class="screen" id="screen-7" data-label="7. About">
+      <section class="screen" id="screen-7" data-label="7. About" data-short="About" data-desc="Rulepack &amp; changelog">
         <div class="screen-eyebrow">GOVERNANCE &amp; PROVENANCE</div>
         <h1>About &amp; Rulepack</h1>
 
@@ -192,6 +205,11 @@
           <button type="button" class="btn" data-goto="1">Return to Start</button>
         </div>
       </section>
+
+      <footer class="shell-footer no-print">
+        <span class="footer-badge">DRAFT · UNVERIFIED</span>
+        <span>DermaSafe Pass v2 static prototype · Zero external requests</span>
+      </footer>
     </div>
   </main>
 

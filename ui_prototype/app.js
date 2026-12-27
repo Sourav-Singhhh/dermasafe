@@ -19,6 +19,9 @@
     document.querySelectorAll(".nav-btn").forEach(function (btn) {
       btn.classList.toggle("active", Number(btn.dataset.screen) === num);
     });
+    document.querySelectorAll(".rail-step").forEach(function (btn) {
+      btn.classList.toggle("active", Number(btn.dataset.screen) === num);
+    });
   }
 
   function bandClass(band) {
@@ -49,7 +52,6 @@
     var d = state.data;
     var sc = d.scenarios[state.activeScenarioIdx];
 
-    // Scenario selector pills
     var bar = document.getElementById("scenarioBar");
     bar.innerHTML = "";
     d.scenarios.forEach(function (item, idx) {
@@ -114,11 +116,15 @@
     document.getElementById("d3Statement").textContent = d.d3_intended_use;
     document.getElementById("aboutD3").textContent = d.d3_intended_use;
 
-    // Screen nav
     var nav = document.getElementById("screenNav");
+    var rail = document.getElementById("railSteps");
     nav.innerHTML = "";
+    rail.innerHTML = "";
+
     document.querySelectorAll(".screen").forEach(function (el, idx) {
       var n = idx + 1;
+
+      // Topbar pill
       var b = document.createElement("button");
       b.type = "button";
       b.className = "nav-btn" + (n === 1 ? " active" : "");
@@ -126,6 +132,20 @@
       b.textContent = el.dataset.label;
       b.addEventListener("click", function () { showScreen(n); });
       nav.appendChild(b);
+
+      // Left-rail step
+      var li = document.createElement("li");
+      var rb = document.createElement("button");
+      rb.type = "button";
+      rb.className = "rail-step" + (n === 1 ? " active" : "");
+      rb.dataset.screen = String(n);
+      rb.innerHTML =
+        '<span class="rail-num">' + n + "</span>" +
+        '<span><div class="rail-step-title">' + escapeHtml(el.dataset.short || el.dataset.label) + "</div>" +
+        '<div class="rail-step-desc">' + escapeHtml(el.dataset.desc || "") + "</div></span>";
+      rb.addEventListener("click", function () { showScreen(n); });
+      li.appendChild(rb);
+      rail.appendChild(li);
     });
 
     // Screen 5: Shelf View
@@ -162,7 +182,6 @@
     renderScenario();
   }
 
-  // Controls
   document.getElementById("ageGateCheckbox").addEventListener("change", function (ev) {
     document.getElementById("startBtn").disabled = !ev.target.checked;
   });
