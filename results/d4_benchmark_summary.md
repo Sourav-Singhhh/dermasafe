@@ -36,7 +36,16 @@ From `scripts/d4_benchmark_harness.py --desiutils-csv "results\desiutils_steroid
 
 ---
 
-## D4 Part 2 — Multi-Run LLM Consistency Pilot
-- **D4 Part 2 Status:** **`SKIPPED_NO_API_KEY`** *(runner ready at `scripts/run_llm_consistency_pilot.py`, empty headers-only CSV at `results/d4_llm_consistency_results.csv`, zero fabricated data)*.
-- **Configured 10-case stratified subset (3 runs/case):** `S1_01`, `S1_11`, `S2_05`, `S2_09`, `S3_14`, `S4_04`, `S5_01`, `S6_01`, `S7_11`, `S7_18`.
+## D4 Part 2 — Multi-Run LLM Consistency Pilot (LIVE RUN)
+- **Model:** `gemini-3.5-flash-lite` | **Temperature:** `0.7` | **Run Date:** `2026-12-27`
+- **Design:** `n = 10` stratified pilot cases × **3 repeated independent runs** (`30` total live API calls; zero keys logged).
+- **Consistency Result:** **`5 / 10` `CONSISTENT` (`50%`)** | **`5 / 10` `CONTRADICTION` (`50%`)** — full row log in `results/d4_llm_consistency_results.csv`.
+- **Consistent cases (`5`):** `S1_01`, `S1_11`, `S2_05`, `S7_11`, `S7_18` (`agr = 1.0`).
+- **Contradicted / drifted cases (`5`):**
+  - `S2_09` (Kojic Acid + Arbutin + Octinoxate): `FLAGGED_CONTROLLED` / `FLAGGED_CONTROLLED` / `REVIEW_REQUIRED` (`agr = 0.6667`)
+  - `S3_14` (Kojic acid dipalmitate trap): `REVIEW_REQUIRED` / `REVIEW_REQUIRED` / `NONE_DETECTED` (`agr = 0.6667`)
+  - `S4_04` (Pure list negation trap): `NONE_DETECTED` / `NONE_DETECTED` / `FLAGGED_CONTROLLED` (`agr = 0.6667`)
+  - `S5_01` (Retinol collision): `FLAGGED_CONTROLLED` / `FLAGGED_CONTROLLED` / `REVIEW_REQUIRED` (`agr = 0.6667`)
+  - `S6_01` (`alpha-arbutin` legal-gray): `REVIEW_REQUIRED` / `NONE_DETECTED` / `NONE_DETECTED` (`agr = 0.6667`)
+- **Takeaway vs. deterministic engine:** Even at `n=10 × 3` runs, a live LLM flipped verdicts across identical prompts on **50%** of stratified edge cases (including pure negation `S4_04`, retinol collision `S5_01`, dipalmitate ester `S3_14`, and arbutin `S6_01`). *(Engine comparisons remain `0.1.0-UNVERIFIED-SMOKE` / `DRAFT`; production `engine/rules/*.json` remain `entries=0`, `legal_verified=False`.)*
 
