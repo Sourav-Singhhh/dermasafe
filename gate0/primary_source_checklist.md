@@ -1,7 +1,7 @@
 # Gate 0 — Primary Source Claim-Bearing Rules Checklist
 
 **Total claim-bearing rules listed:** **22**  
-**Verification State Counts:** `COUNSEL_REVIEWED`: **0** | `PRIMARY_TEXT_VERIFIED`: **12** | `DRAFT`: **10**  
+**Verification State Counts:** `COUNSEL_REVIEWED`: **0** | `PRIMARY_TEXT_VERIFIED`: **11** | `DRAFT`: **11**  
 *(Note: `PRIMARY_TEXT_VERIFIED` means primary Gazette wording was read from a downloaded official PDF; **active court-stay status and legal interpretation remain `NEEDS COUNSEL`** until signed off.)*
 
 | # | rule_or_claim | gazette_or_ref | local_file_status | verification_state | notes |
@@ -12,14 +12,14 @@
 | 4 | Rule 65 & 97 transition for serials `538–551` | `G.S.R. 153(E)` (26 Feb 2019) | `regulatory_pdfs\gsr153e_2019_mirror.pdf` (`227.08 KB`) | `PRIMARY_TEXT_VERIFIED` | Matches `www.cdsco.gov.in` copy (`G0-03`). |
 | 5 | Transition notification (`G.S.R. 231(E)`) | `G.S.R. 231(E)` (Mar 2019) | `NOT_RETRIEVED` | `DRAFT` | Still pending (`G0-04`). |
 | 6 | Topical tretinoin (`0.025%` / `0.05%`) — Note 2 vs Note 4 | Consolidated Drugs Rules, 1945 | `NOT_RETRIEVED` | `DRAFT` | ChatGPT contradicted itself (`S1_11`, `S4_20`); `NEEDS COUNSEL` (`Q4`, `Q15`). |
-| 7 | Arbutin variants (`alpha-`, `beta-`, `deoxyarbutin`) vs Note 4 / IS 4707 | Schedule H Note 4 / `IS 4707 (Pt 2):2025` | `NOT_RETRIEVED` (IS 4707) | `DRAFT` | `NEEDS COUNSEL` (`Q1`, `Q12`). |
+| 7 | Arbutin variants (`alpha-`, `beta-`, `deoxyarbutin`) vs Note 4 / IS 4707 | Schedule H Note 4 / `IS 4707 (Pt 2):2025` | `NOT_RETRIEVED` (IS 4707) | `DRAFT` | Routed to **B5 review**; `NEEDS COUNSEL` (`Q1`, `Q12`). |
 | 8 | Consolidated Schedule H/H1/X post-Jul 2024 & Rule 97(1)(b) `"in red"` quirk | Drugs Rules, 1945 (consolidated) | `NOT_RETRIEVED` | `DRAFT` | `G0-06`, `Q4`, `Q13`. |
 | 9 | Cosmetics Rules 2020 — Rule 34(7) `<` vs `<=` & Rule 39(5)(a) `70 ppm` | `G.S.R. 763(E)` (2020) | `regulatory_pdfs\cosmetics_rules_2020_gsr763e.pdf` (`2818.12 KB`) | `DRAFT` | `PARTIAL_HINDI_READ` (`G0-07`); English pp.66–136 still unchecked (`Q5`, `Q14`). |
-| 10 | Cosmetics Amendment 2025 — `"use before"` vs `"date of expiry"` & Rule 31A | `G.S.R. 513(E)` (29 Jul 2025, eff. 31 Jul 2025) | `regulatory_pdfs\cosmetics_amend_2025_gsr513e.pdf` (`2069.76 KB`) | `PRIMARY_TEXT_VERIFIED` | `CG-DL-E-31072025-265135` (`G0-08`). |
+| 10 | Cosmetics Amendment 2025 — `"use before"` vs `"date of expiry"` & Rule 31A / Rule 34 | `G.S.R. 513(E)` (29 Jul 2025, eff. 31 Jul 2025) | `regulatory_pdfs\cosmetics_amend_2025_gsr513e.pdf` (`2069.76 KB`) | `DRAFT` | Marked `DRAFT` until eGazette PDF hash is formally recorded against Rule 34 (`CG-DL-E-31072025-265135`, `G0-08`). |
 | 11 | FDC: `Hydroxyquinone 2.0%w/w + Octyl Methoxycinnamate 5.0% w/w + Oxybenzone 30% w/w` | `S.O. 3317(E)` (2 Aug 2024) | `regulatory_pdfs\fdc_2024_so3317_to_3326.pdf` (`3233.54 KB`) | `PRIMARY_TEXT_VERIFIED` | Literal Gazette typos (`Hydroxyquinone`, `30% w/w`); stay check `N` (`G0-10`, `Q9`). |
 | 12 | FDC: `Kojic Acid + Arbutin + Octinoxate + Vitamin E + Mulberry` | `S.O. 3321(E)` (2 Aug 2024) | `regulatory_pdfs\fdc_2024_so3317_to_3326.pdf` (`3233.54 KB`) | `PRIMARY_TEXT_VERIFIED` | Cosmetic vs drug scope & stay check `N` (`G0-11`, `Q2`, `Q10`). |
-| 13 | FDC: `Miconazole nitrate + Gentamicin + Fluocinolone Acetonide + Zinc Sulphate` | `S.O. 3326(E)` (2 Aug 2024) | `regulatory_pdfs\fdc_2024_so3317_to_3326.pdf` (`3233.54 KB`) | `PRIMARY_TEXT_VERIFIED` | No strength/dosage restriction; stay check `N` (`G0-12`). |
-| 14 | FDC: `Beclomethasone Dipropionate + Neomycin Sulphate + Clotrimazole + Lignocaine HCl` | `S.O. 3355(E)` (2 Aug 2024) | `regulatory_pdfs\fdc_2024_so3317_to_3326.pdf` (`3233.54 KB`) | `PRIMARY_TEXT_VERIFIED` | Goa #71; stay check `N` (`G0-13`). |
+| 13 | FDC: `Miconazole nitrate + Gentamicin + Fluocinolone Acetonide + Zinc Sulphate` | `S.O. 3326(E)` (02 Aug 2024; `dfcojk.org` 156 FDC PDF order) | `regulatory_pdfs\fdc_2024_so3317_to_3326.pdf` (`3233.54 KB`) | `PRIMARY_TEXT_VERIFIED` | No strength/dosage restriction; cross-ref `dfcojk.org` ("Order for 156 Banned FDCs"); stay check `N` (`G0-12`). |
+| 14 | FDC: `Beclomethasone Dipropionate + Neomycin Sulphate + Clotrimazole + Lignocaine HCl` | `S.O. 3355(E)` (02 Aug 2024; `dfcojk.org` 156 FDC PDF order) | `regulatory_pdfs\fdc_2024_so3317_to_3326.pdf` (`3233.54 KB`) | `PRIMARY_TEXT_VERIFIED` | Goa #71; cross-ref `dfcojk.org` ("Order for 156 Banned FDCs"); stay check `N` (`G0-13`). |
 | 15 | FDC: `Ofloxacin + Beclomethasone Dipropionate + Lignocaine HCl` | `S.O. 3379(E)` (2 Aug 2024) | `regulatory_pdfs\fdc_2024_so3317_to_3326.pdf` (`3233.54 KB`) | `PRIMARY_TEXT_VERIFIED` | Goa #95; stay check `N` (bonus row in `aug2024_skin_fdc_verified_index.csv`). |
 | 16 | FDC cosmetic-adjacent soaps/topicals (`3307(E)`, `3309(E)`, `3311(E)`, `3324(E)`, `3331(E)`, `3334(E)`) | Aug 2024 Gazette (`CG-DL-E-21082024-256531`) | `regulatory_pdfs\fdc_2024_so3317_to_3326.pdf` (`3233.54 KB`) | `PRIMARY_TEXT_VERIFIED` | Indexed in `aug2024_skin_fdc_verified_index.csv`; `3334(E)` typo `"Salicyclic acid"`; stay check `N` (`Q10`). |
 | 17 | FDC topical acne/antifungal/wound (`3310(E)`, `3314(E)`, `3318(E)–3320(E)`, `3325(E)`, `3332(E)`, `3335(E)`) | Aug 2024 Gazette (`CG-DL-E-21082024-256531`) | `regulatory_pdfs\fdc_2024_so3317_to_3326.pdf` (`3233.54 KB`) | `PRIMARY_TEXT_VERIFIED` | Indexed in `aug2024_skin_fdc_verified_index.csv`; `3335(E)` prints `"Vitamin E acetate"`; stay check `N`. |
