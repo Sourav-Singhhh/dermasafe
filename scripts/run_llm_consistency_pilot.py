@@ -79,9 +79,12 @@ def _call_gemini(
     max_retries: int = 3,
     sleep_s: float = 1.0,
 ) -> str:
+    model_id = model_name.strip()
+    if model_id.startswith("models/"):
+        model_id = model_id[len("models/") :]
     url = (
         f"https://generativelanguage.googleapis.com/v1beta/models/"
-        f"{model_name}:generateContent?key={api_key}"
+        f"{model_id}:generateContent?key={api_key}"
     )
     payload = json.dumps(
         {
@@ -109,6 +112,11 @@ def _call_gemini(
             return "EMPTY_RESPONSE"
         except urllib.error.HTTPError as exc:
             last_err = f"HTTP_{exc.code}"
+            try:
+                err_body = exc.read().decode("utf-8", errors="replace").replace(api_key, "[REDACTED]")
+            except Exception:
+                err_body = "(unreadable body)"
+            print(f"    [HTTPError {exc.code}] {err_body[:400]}")
             if exc.code == 429 and attempt < max_retries:
                 time.sleep(sleep_s * (2 ** attempt))
                 continue
@@ -141,8 +149,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--model",
         type=str,
-        default="gemini-2.0-flash",
-        help="Gemini model name (default: gemini-2.0-flash)",
+        default="gemini-2.5-flash",
+        help="Gemini model name (default: gemini-2.5-flash)",
     )
     parser.add_argument(
         "--temperature",
