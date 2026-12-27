@@ -1,0 +1,31 @@
+{
+  "artifact_status": "PHASE_2_POST_ROUND_1_DRAFT",
+  "freeze_id": "A0_D2_18_PACK_BASELINE",
+  "freeze_date": "2026-12-27",
+  "source_manifest": "results/d2_capture_manifest_template.csv",
+  "source_eval_results": "results/d2_capture_eval_results.csv",
+  "source_eval_summary": "results/d2_capture_eval_summary.md",
+  "baseline_commit": "0fdb508",
+  "rulepack_mode": "0.1.0-UNVERIFIED-SMOKE",
+  "production_rules_locked": {
+    "rulepack_version": "0.0.1-draft",
+    "legal_verified": false,
+    "status": "PENDING_PRIMARY_TEXT",
+    "entries": 0
+  },
+  "split_counts": {
+    "total": 18,
+    "dev": 6,
+    "test": 12
+  },
+  "baseline_metrics": {
+    "track_a_agreement_clean_packs": "18/18 (100.0%)",
+    "ocr_quality_breakdown": {
+      "FULL_READ": 1,
+      "PARTIAL_READ": 14,
+      "UNREADABLE": 3
+    },
+    "conservative_abstention_rate": "18/18 (100.0%)"
+  },
+  "post_hoc_gating_declaration": "Any preprocessing, capture-quality, or multi-frame fusion threshold tuned after 2026-12-27 must be evaluated on a newly collected held-out set and MUST NOT retroactively alter the frozen A0 baseline numbers recorded here."
+}

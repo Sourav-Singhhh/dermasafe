@@ -1,0 +1,67 @@
+{
+  "artifact_status": "PHASE_2_POST_ROUND_1_DRAFT",
+  "d3_intended_use": "DermaSafe Pass v2 is a non-diagnostic, product-level ingredient-label reader that summarizes printed composition text against referenced Indian regulatory texts; it does not diagnose, monitor, alert on, or recommend treatment for any skin condition or replace a qualified clinician or pharmacist.",
+  "engine_version": "0.1.0-prototype",
+  "rulepack_version": "0.0.1-draft",
+  "verification_level": "DRAFT",
+  "permanent_limitation": "Reads printed label text only. Cannot detect undeclared, adulterated, or counterfeit ingredients, or individual skin suitability.",
+  "changelog": [
+    "2026-12-27: Added static UI prototype (Screens 1–7) using sample/real draft outputs — zero live capture, zero checkmarks, zero non-neutral palette.",
+    "2026-12-27: Froze D2 18-pack clean-cosmetic baseline (18/18 zero-FP agreement; 1 FULL_READ, 14 PARTIAL_READ, 3 UNREADABLE).",
+    "2026-12-27: Logged live D4 DesiUtils (n=30) and Gemini consistency (n=10x3, 50% contradiction rate) benchmarks.",
+    "2026-12-24: Verified 19/19 unit tests and 170/170 adversarial smoke tests at fuzzy_threshold=0.88."
+  ],
+  "scenarios": [
+    {
+      "id": "S1_01_SAMPLE",
+      "title": "Sample A — Steroid Label (Band A Demo)",
+      "band": "A",
+      "band_label": "[BAND A / STOP — RED/ORANGE]",
+      "headline": "Controlled active keyword matched in sample fixture (non-authoritative DRAFT demo).",
+      "coverage_pct": 92,
+      "read_quality": "FULL_READ (synthetic text)",
+      "legally_established_class": "UNESTABLISHED",
+      "provenance_status": "PENDING_PRIMARY_TEXT",
+      "reason_codes": ["RX_SCHEDULE_H_DEMO", "SYNTHETIC_SAMPLE"],
+      "raw_text": "Betamethasone Valerate 0.1% w/w cream. External use only.",
+      "highlights": [
+        { "token": "Betamethasone Valerate", "role": "tok-a", "note": "Controlled active token (sample)" }
+      ],
+      "abstained_y_n": "N"
+    },
+    {
+      "id": "S7_18_SAMPLE",
+      "title": "Sample B — Damaged Ester OCR (Band B)",
+      "band": "B",
+      "band_label": "[BAND B / REVIEW — AMBER]",
+      "headline": "Base name matched, but adjacent salt/ester token appears OCR-damaged or truncated; verify exact ingredient on physical pack.",
+      "coverage_pct": 68,
+      "read_quality": "PARTIAL_READ",
+      "legally_established_class": "UNESTABLISHED",
+      "provenance_status": "PENDING_PRIMARY_TEXT",
+      "reason_codes": ["DAMAGED_ESTER", "PARTIAL_READ"],
+      "raw_text": "betamethasone valerat 0.1% w/w",
+      "highlights": [
+        { "token": "betamethasone valerat", "role": "tok-b", "note": "OCR-damaged ester token" }
+      ],
+      "abstained_y_n": "Y"
+    },
+    {
+      "id": "D2_12_SAMPLE",
+      "title": "Sample C — Real D2 Pack Read (Band C Neutral)",
+      "band": "C",
+      "band_label": "[BAND C / INFO — BLUE-SLATE]",
+      "headline": "No restricted token matched in printed text read (DRAFT rulepack; not a product suitability statement).",
+      "coverage_pct": 87,
+      "read_quality": "FULL_READ",
+      "legally_established_class": "UNESTABLISHED",
+      "provenance_status": "NOT_ASSESSED",
+      "reason_codes": ["NONE_DETECTED_IN_PRINTED_TEXT", "DRAFT_RULEPACK"],
+      "raw_text": "Aqua, UV filters, Niacinamide, Centella Asiatica Extract, Allantoin, Bisabolol.",
+      "highlights": [
+        { "token": "Niacinamide", "role": "tok-c", "note": "No draft rule hit" }
+      ],
+      "abstained_y_n": "Y"
+    }
+  ]
+}

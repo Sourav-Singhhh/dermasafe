@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DermaSafe Pass v2 — Static UI Prototype (Screens 1–7)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="watermark" role="banner">
+    Interface prototype rendering real/sample engine output; not live capture — DRAFT / UNVERIFIED
+  </div>
+
+  <header class="topbar">
+    <div class="brand">DermaSafe Pass v2</div>
+    <nav class="screen-nav" id="screenNav" aria-label="Prototype screens"></nav>
+  </header>
+
+  <main class="shell">
+    <!-- Screen 1: Start -->
+    <section class="screen active" id="screen-1" data-label="1. Start">
+      <h1>Start Label Check</h1>
+      <p class="d3-box" id="d3Statement"></p>
+      <div class="notice-box">
+        <strong>On-Device Privacy (D5):</strong> Processing runs locally in memory with zero cloud uploads, zero accounts, and zero telemetry. Capture packaging label text only — never faces or skin images.
+      </div>
+      <label class="gate-row">
+        <input type="checkbox" id="ageGateCheckbox">
+        <span>I confirm I am 18+ years old and understand this is a non-diagnostic label-reading prototype.</span>
+      </label>
+      <button class="btn primary" id="startBtn" disabled>Continue to Capture Guide</button>
+    </section>
+
+    <!-- Screen 2: Capture Guide -->
+    <section class="screen" id="screen-2" data-label="2. Capture">
+      <h1>Capture Guide</h1>
+      <div class="frame-guide">
+        <div class="frame-inner">
+          <p class="frame-label">Align INGREDIENTS / COMPOSITION block inside frame</p>
+        </div>
+      </div>
+      <ul class="hint-list">
+        <li>Hold camera parallel to the label; avoid glossy glare spots.</li>
+        <li><strong>Curved tube?</strong> Rotate slowly and capture 2–3 overlapping angles (A5 multi-frame fusion planned).</li>
+        <li>Do not include faces, hands, or personal IDs in the frame.</li>
+      </ul>
+      <div class="btn-row">
+        <button class="btn" data-goto="1">Back</button>
+        <button class="btn primary" data-goto="3">Use Sample Label Read</button>
+      </div>
+    </section>
+
+    <!-- Screen 3: What I Read -->
+    <section class="screen" id="screen-3" data-label="3. What I Read">
+      <h1>What I Read (Verbatim)</h1>
+      <p class="muted">Review extracted text regions before viewing status. Switch sample scenario below:</p>
+      <div class="scenario-bar" id="scenarioBar"></div>
+      <div class="read-card" id="readRegions"></div>
+      <div class="btn-row">
+        <button class="btn" data-goto="2">Back</button>
+        <button class="btn primary" data-goto="4">View Result</button>
+      </div>
+    </section>
+
+    <!-- Screen 4: Result -->
+    <section class="screen" id="screen-4" data-label="4. Result">
+      <h1>Result Summary</h1>
+      <div id="resultBanner" class="result-banner"></div>
+      <div class="coverage-wrap">
+        <div class="coverage-label">
+          <span>Printed-Text Coverage Meter</span>
+          <span id="coveragePct">—</span>
+        </div>
+        <div class="coverage-track"><div class="coverage-fill" id="coverageFill"></div></div>
+      </div>
+      <div id="resultDetails" class="detail-grid"></div>
+      <p class="limitation-line" id="limitationLine"></p>
+      <div class="btn-row">
+        <button class="btn" data-goto="3">Back to Text</button>
+        <button class="btn" data-goto="5">Shelf View</button>
+        <button class="btn primary" data-goto="6">DermoCard Preview</button>
+      </div>
+    </section>
+
+    <!-- Screen 5: Shelf View -->
+    <section class="screen" id="screen-5" data-label="5. Shelf">
+      <h1>Local Shelf View</h1>
+      <p class="muted">Stored locally in prototype state only. No cloud sync, no ads, no product links.</p>
+      <div id="shelfList" class="shelf-grid"></div>
+      <div class="btn-row">
+        <button class="btn" data-goto="4">Back to Result</button>
+        <button class="btn primary" data-goto="6">Open DermoCard</button>
+      </div>
+    </section>
+
+    <!-- Screen 6: DermoCard Preview -->
+    <section class="screen" id="screen-6" data-label="6. DermoCard">
+      <h1>DermoCard Preview (Print / PDF Ready)</h1>
+      <div id="dermocardPreview" class="dermocard-box"></div>
+      <div class="btn-row no-print">
+        <button class="btn" data-goto="4">Back</button>
+        <button class="btn primary" id="printBtn">Print / Save as PDF</button>
+      </div>
+    </section>
+
+    <!-- Screen 7: About & Rulepack -->
+    <section class="screen" id="screen-7" data-label="7. About">
+      <h1>About &amp; Rulepack Governance</h1>
+      <div id="aboutGrid" class="detail-grid"></div>
+      <h2>Changelog</h2>
+      <ul class="hint-list" id="changelogList"></ul>
+      <div class="btn-row">
+        <button class="btn" data-goto="1">Return to Start</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
