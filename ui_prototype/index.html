@@ -10,7 +10,7 @@
   <header class="site-header no-print">
     <div class="compliance-bar" role="banner">
       <span class="compliance-dot" aria-hidden="true"></span>
-      <span>DRAFT · SAMPLE OUTPUT · NOT LIVE CAPTURE — Static prototype rendering draft/sample engine output; not verified legal or medical advice.</span>
+      <span>DRAFT · SAMPLE OUTPUT · NOT LIVE CAPTURE — Static prototype rendering draft/sample engine output; not verified legal or medical advice</span>
     </div>
 
     <div class="topbar">
@@ -32,9 +32,10 @@
     <aside class="rail-nav no-print" aria-label="Flow progress">
       <div class="rail-title">Label Flow</div>
       <ol class="rail-steps" id="railSteps"></ol>
-      <div class="rail-footer">
-        <span class="footer-badge">DRAFT · UNVERIFIED</span>
-        <p>Local-only prototype.<br>Zero uploads or LLMs.</p>
+      <div class="rail-provenance">
+        <div class="rail-prov-label">Rulepack Lock</div>
+        <div class="rail-prov-val tabular">0.0.1-draft · entries=0</div>
+        <div class="rail-prov-sub">legal_verified=false · counsel=0/18</div>
       </div>
     </aside>
 
@@ -47,9 +48,9 @@
         <h1 class="display-title">Check printed label text — offline, before you apply.</h1>
         <p class="lead-copy" id="d3Statement"></p>
 
-        <div class="info-strip">
-          <div class="info-strip-title">On-Device Privacy Architecture (D5)</div>
-          <p>All processing runs locally in memory. Zero cloud uploads, zero accounts, zero analytics or telemetry. Photograph packaging label text only — never faces, lesions, or skin tones.</p>
+        <div class="callout-neutral">
+          <div class="callout-title">On-Device Privacy Architecture (D5)</div>
+          <p>All processing runs locally in memory. Zero cloud uploads, zero accounts, zero analytics or telemetry, and zero generative LLM calls in any decision path. Capture packaging label text only — never faces, lesions, or skin tones.</p>
         </div>
 
         <label class="gate-card" for="ageGateCheckbox">
@@ -59,7 +60,7 @@
 
         <div class="btn-row">
           <button type="button" class="btn primary" id="startBtn" disabled>Continue to Capture Guide</button>
-          <button type="button" class="btn ghost" data-goto="7">Rulepack &amp; Governance</button>
+          <button type="button" class="btn ghost" data-goto="7">About &amp; Rulepack Lock</button>
         </div>
       </section>
 
@@ -67,7 +68,7 @@
       <section class="screen" id="screen-2" data-label="2. Capture" data-short="Capture" data-desc="Frame label panel">
         <div class="screen-eyebrow">LABEL ACQUISITION</div>
         <h1>Capture Guide</h1>
-        <p class="muted">Frame the printed composition block inside the reticle. The engine abstains automatically when glare, blur, or curvature lowers read confidence.</p>
+        <p class="muted">Frame the printed composition block cleanly. The engine abstains automatically when glare, blur, or curvature lowers read confidence.</p>
 
         <div class="camera-vf" role="img" aria-label="Simulated dark-slate camera viewfinder for label framing">
           <div class="vf-reticle tl"></div>
@@ -92,21 +93,21 @@
           </div>
         </div>
 
-        <div class="hint-grid">
-          <div class="hint-card">
-            <div class="hint-num">01</div>
+        <div class="handling-grid">
+          <div class="handling-card">
+            <div class="handling-num tabular">01</div>
             <strong>Diffuse Light</strong>
-            <p>Tilt glossy tins and foil tubes slightly to keep white text readable.</p>
+            <p>Tilt glossy tins and foil tubes slightly to prevent glare washouts.</p>
           </div>
-          <div class="hint-card">
-            <div class="hint-num">02</div>
+          <div class="handling-card">
+            <div class="handling-num tabular">02</div>
             <strong>Rotate Slowly</strong>
-            <p>On curved tubes, capture 2–3 overlapping angles (A5 multi-frame fusion planned).</p>
+            <p>Capture 2–3 overlapping angles on curved tubes (A5 fusion planned).</p>
           </div>
-          <div class="hint-card">
-            <div class="hint-num">03</div>
+          <div class="handling-card">
+            <div class="handling-num tabular">03</div>
             <strong>Label Only</strong>
-            <p>Exclude faces, hands, prescriptions, and personal identifiers from frame.</p>
+            <p>Exclude faces, hands, prescriptions, and personal identifiers.</p>
           </div>
         </div>
 
@@ -117,13 +118,19 @@
       </section>
 
       <!-- Screen 3: What I Read -->
-      <section class="screen" id="screen-3" data-label="3. Read" data-short="What I Read" data-desc="Verify extracted tokens">
-        <div class="screen-eyebrow">TRANSPARENCY STEP</div>
-        <h1>What I Read (Verbatim)</h1>
-        <p class="muted">Verify extracted text tokens against your physical pack before reading the band summary. Select a sample scenario:</p>
+      <section class="screen" id="screen-3" data-label="3. Read" data-short="What I Read" data-desc="Regions &amp; token spans">
+        <div class="screen-eyebrow">OCR TRANSPARENCY STEP</div>
+        <h1>What I Read</h1>
+        <p class="muted">Inspect annotated label regions, detected token spans, and coverage readout before viewing the outcome band.</p>
 
         <div class="scenario-bar" id="scenarioBar"></div>
-        <div class="read-card" id="readRegions"></div>
+
+        <div class="annotated-panel" id="annotatedPanel"></div>
+
+        <div class="span-section">
+          <div class="kv-label">Detected Token Spans</div>
+          <div class="chip-row" id="tokenSpanChips"></div>
+        </div>
 
         <div class="btn-row">
           <button type="button" class="btn" data-goto="2">Back</button>
@@ -140,17 +147,26 @@
 
         <div class="coverage-card">
           <div class="coverage-head">
-            <span>Printed-Text Coverage Meter</span>
+            <span>OCR Printed-Text Coverage</span>
             <strong class="tabular" id="coveragePct">—</strong>
           </div>
           <div class="coverage-track">
             <div class="coverage-fill" id="coverageFill"></div>
           </div>
-          <div class="chip-row" id="reasonChips"></div>
         </div>
 
-        <div id="resultDetails" class="detail-grid"></div>
-        <p class="limitation-bar" id="limitationLine"></p>
+        <details class="reason-drawer" open>
+          <summary>Reason Codes &amp; Rulepack Details</summary>
+          <div class="drawer-body">
+            <div class="chip-row" id="reasonChips"></div>
+            <div id="resultDetails" class="detail-grid" style="margin-top:12px;"></div>
+          </div>
+        </details>
+
+        <div class="limitation-bar">
+          <strong>What this does not tell you:</strong>
+          <span id="limitationLine"></span>
+        </div>
 
         <div class="btn-row">
           <button type="button" class="btn" data-goto="3">Back to Text</button>
@@ -160,10 +176,10 @@
       </section>
 
       <!-- Screen 5: Shelf View -->
-      <section class="screen" id="screen-5" data-label="5. Shelf" data-short="Shelf" data-desc="Local saved cards">
+      <section class="screen" id="screen-5" data-label="5. Shelf" data-short="Shelf" data-desc="3-column local archive">
         <div class="screen-eyebrow">LOCAL ARCHIVE</div>
         <h1>Saved Shelf</h1>
-        <p class="muted">Prototype cards held in local browser state only. Zero cloud sync, zero ads, zero brand links.</p>
+        <p class="muted">Sample product cards held locally in browser state only. Zero cloud sync, zero ads, zero brand links.</p>
 
         <div id="shelfList" class="shelf-grid"></div>
 
@@ -174,8 +190,8 @@
       </section>
 
       <!-- Screen 6: DermoCard Preview -->
-      <section class="screen" id="screen-6" data-label="6. Card" data-short="DermoCard" data-desc="Print / PDF sheet">
-        <div class="screen-eyebrow no-print">CLINICIAN HANDOFF SUMMARY</div>
+      <section class="screen" id="screen-6" data-label="6. Card" data-short="DermoCard" data-desc="Print / PDF handoff">
+        <div class="screen-eyebrow no-print">CLINICIAN / PHARMACIST HANDOFF</div>
         <h1 class="no-print">DermoCard Preview</h1>
 
         <div id="dermocardPreview" class="dermocard-sheet"></div>
@@ -187,29 +203,40 @@
       </section>
 
       <!-- Screen 7: About & Rulepack -->
-      <section class="screen" id="screen-7" data-label="7. About" data-short="About" data-desc="Rulepack &amp; changelog">
+      <section class="screen" id="screen-7" data-label="7. About" data-short="About" data-desc="Lock table &amp; log">
         <div class="screen-eyebrow">GOVERNANCE &amp; PROVENANCE</div>
-        <h1>About &amp; Rulepack</h1>
+        <h1>About &amp; Rulepack Lock</h1>
 
         <div id="aboutGrid" class="detail-grid"></div>
 
-        <div class="info-strip" style="margin-top:16px;">
-          <div class="info-strip-title">Intended Use (D3) &amp; Privacy (D5)</div>
+        <h2>Production Rulepack Lock Table</h2>
+        <div class="table-wrap">
+          <table class="lock-table">
+            <thead>
+              <tr>
+                <th>Rulepack File</th>
+                <th>Version</th>
+                <th>Entries</th>
+                <th>legal_verified</th>
+                <th>counsel_reviewed_y_n</th>
+              </tr>
+            </thead>
+            <tbody id="lockTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="callout-neutral" style="margin-top:18px;">
+          <div class="callout-title">Intended Use (D3) &amp; Privacy (D5)</div>
           <p id="aboutD3"></p>
         </div>
 
-        <h2>Prototype Changelog</h2>
+        <h2>Changelog</h2>
         <ul class="changelog" id="changelogList"></ul>
 
         <div class="btn-row">
           <button type="button" class="btn" data-goto="1">Return to Start</button>
         </div>
       </section>
-
-      <footer class="shell-footer no-print">
-        <span class="footer-badge">DRAFT · UNVERIFIED</span>
-        <span>DermaSafe Pass v2 static prototype · Zero external requests</span>
-      </footer>
     </div>
   </main>
 
