@@ -25,6 +25,7 @@
 | `D14` | **Raw photos & mission PDF stay out of Git:** `.gitignore` blocks `dataset_a_physical/*`, `raw_photos/`, `volunteer_photos/`, image extensions, and the Brandstorm mission PDF. | LOCKED | Privacy & repo hygiene (`.gitignore`). |
 | `D15` | **Pre-committed Jan 6 Gate B rule:** If `< 2` clinicians are interviewed, mark DermoCard preference `UNVALIDATED_FIELD` and narrow claims — do **not** extend the gate. | LOCKED | Anti-drift rule (`gate0/jan6_gate_criteria.md`). |
 | `D16` | **Honest sustainability & inclusivity framing:** Sustainability = `UNRESOLVED WEAKNESS` (avoid `"digital = sustainable"`); inclusivity = `UNVALIDATED` (English-only OCR currently installed; `hin`/`mar` pending). | LOCKED | Evidence honesty (`notes/sustainability_and_inclusivity_analysis.md`). |
+| `D17` | **ZERO_OUTREACH_ROUND_1 policy (Master Plan v1.0 Section 12 change control):** Adopt zero-outreach for Round 1. Public threads/reviews are allowed **only** as qualitative secondary anecdotes (logged in `notes/public_threads_evidence_log.md`). Clinician interviews, consumer `n >= 20` form, mockup comprehension checks, and counsel review are explicitly marked **`UNVALIDATED`** and deferred to post-Round 1. | LOCKED | Change control (Dec 27, 2026); zero fabricated outreach data. |
 
 ## Minor Plan Cleanups Recorded
 - **T4 confidence default:** Use **image-level** OCR confidence (`mean_conf`, `min_conf`, `read_quality`) by default unless token-level weighting takes `< 1` day.
